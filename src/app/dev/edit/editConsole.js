@@ -15,9 +15,18 @@ const loadProject = (projectId) => request(endpoints.project(projectId));
 
 const withChanges = (edits, changes = {}) => ({ ...edits, ...changes });
 
-function browserPlan(project, edits) {
+// A clip's audio levels, or null when it has none yet.
+async function loadLevels(projectId, clipId) {
+  const response = await fetch(apiUrl(endpoints.clipLevels(projectId, clipId)));
+  return response.ok ? new Uint8Array(await response.arrayBuffer()) : null;
+}
+
+async function browserPlan(project, edits) {
   const tokens = buildTokens(project.clips, edits.timeline);
-  return editPlan(tokens, edits.timeline, project.clips, edits.removed, edits.trims, edits.padMs, edits.rangeCuts ?? []);
+  const clipIds = [...new Set(edits.timeline)];
+  const levels = await Promise.all(clipIds.map((clipId) => loadLevels(project.id, clipId)));
+  const levelsByClip = new Map(clipIds.map((clipId, index) => [clipId, levels[index]]));
+  return editPlan(tokens, edits.timeline, project.clips, edits.removed, edits.trims, edits.padMs, edits.rangeCuts ?? [], levelsByClip);
 }
 
 // The same JSON whatever order the keys came in.
@@ -56,7 +65,7 @@ window.dettavoEdit = {
       loadProject(projectId),
       request(endpoints.editPlan(projectId)),
     ]);
-    const browser = browserPlan(project, project.edits);
+    const browser = await browserPlan(project, project.edits);
     const same = JSON.stringify(stable(browser)) === JSON.stringify(stable(server));
     console.log(same ? 'Browser and server plans are identical' : 'Browser and server plans differ', { browser, server });
     return { same, browser, server };
@@ -65,7 +74,7 @@ window.dettavoEdit = {
   async map(projectId, changes) {
     const { body: project } = await loadProject(projectId);
     const edits = withChanges(project.edits, changes);
-    const plan = browserPlan(project, edits);
+    const plan = await browserPlan(project, edits);
     const spans = timelineSpans(project.clips, edits.timeline);
     return { plan, spans, ...timeMap };
   },

@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { useQueries } from '@tanstack/react-query';
 import { queryKeys } from '@core/data/queryKeys.js';
 import { apiUrl } from '@core/http/apiUrl.js';
@@ -16,6 +17,33 @@ async function fetchLevels(projectId, clipId) {
   return new Uint8Array(await response.arrayBuffer());
 }
 
+const levelsQuery = (projectId, clip) => ({
+  queryKey: queryKeys.media.levels(projectId, clip.id, versionOf(clip)),
+  queryFn: () => fetchLevels(projectId, clip.id),
+  enabled: Boolean(clip.artifacts?.audio16k),
+  staleTime: Infinity,
+  retry: 1,
+});
+
+// Defined once, so useQueries hands back the same array until a clip's levels arrive or change.
+const loadedLevels = (results) => results.map((result) => result.data ?? null);
+
+// Each timeline clip's audio levels, by clip id: what the edit plan needs to put cut edges on quiet spots.
+// The Map only changes when the levels or the timeline's clips do.
+export function useClipLevels(projectId, clips, timeline) {
+  const onTimeline = new Set(timeline);
+  const timelineClips = clips.filter((clip) => onTimeline.has(clip.id));
+  const levels = useQueries({
+    queries: timelineClips.map((clip) => levelsQuery(projectId, clip)),
+    combine: loadedLevels,
+  });
+  const clipIds = timelineClips.map((clip) => clip.id).join(',');
+  return useMemo(
+    () => new Map(clipIds ? clipIds.split(',').map((clipId, index) => [clipId, levels[index] ?? null]) : []),
+    [clipIds, levels],
+  );
+}
+
 function loadImage(url) {
   return new Promise((resolve, reject) => {
     const image = new Image();
@@ -31,13 +59,7 @@ export default function useTimelineMedia(projectId, clips, timeline) {
   const timelineClips = clips.filter((clip) => onTimeline.has(clip.id));
 
   const levels = useQueries({
-    queries: timelineClips.map((clip) => ({
-      queryKey: queryKeys.media.levels(projectId, clip.id, versionOf(clip)),
-      queryFn: () => fetchLevels(projectId, clip.id),
-      enabled: Boolean(clip.artifacts?.audio16k),
-      staleTime: Infinity,
-      retry: 1,
-    })),
+    queries: timelineClips.map((clip) => levelsQuery(projectId, clip)),
   });
 
   const video = (clip) => clip.source?.hasVideo === true && Boolean(clip.artifacts?.proxy);

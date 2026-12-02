@@ -3,6 +3,7 @@ import { editPlan } from '@core/edit/editPlan.js';
 import { timelineSpans } from '@core/edit/tokens.js';
 import { EditorContext } from './editorContext.js';
 import { editorReducer, initialEditorState } from './editorReducer.js';
+import { useClipLevels } from './timelineMediaApi.js';
 
 export default function EditorProvider({ project, children }) {
   const [state, dispatch] = useReducer(editorReducer, project, initialEditorState);
@@ -13,9 +14,10 @@ export default function EditorProvider({ project, children }) {
   }, [project]);
 
   const spans = useMemo(() => timelineSpans(clips, timeline), [clips, timeline]);
+  const levelsByClip = useClipLevels(project.id, clips, timeline);
   const plan = useMemo(
-    () => editPlan(tokens, timeline, clips, removed, trims, padMs, rangeCuts),
-    [tokens, timeline, clips, removed, trims, padMs, rangeCuts],
+    () => editPlan(tokens, timeline, clips, removed, trims, padMs, rangeCuts, levelsByClip),
+    [tokens, timeline, clips, removed, trims, padMs, rangeCuts, levelsByClip],
   );
 
   const cutIds = useMemo(
