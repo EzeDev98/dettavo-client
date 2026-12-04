@@ -1,3 +1,4 @@
+// The editor: video pane, transcript, Clips tray and timeline for one project.
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { useQueryClient } from '@tanstack/react-query';
@@ -60,12 +61,10 @@ export default function EditorScreen() {
 
   const handleAction = (item) => {
     const { clip, status } = item;
-    // Retry and Rebuild both start the clip's pipeline again (Rebuild: POST .../prepare).
     if (status.action === 'retry' || status.action === 'rebuild') {
       retry.mutate(item, { onError: (error) => toast.show(error.message, { tone: 'error' }) });
       return;
     }
-    // Try again: this tab still holds the file after a lost connection; otherwise the file is picked again.
     if (!retryUpload(projectId, clip.id)) {
       reuploadClipId.current = clip.id;
       reuploadPickerRef.current?.click();
@@ -76,7 +75,6 @@ export default function EditorScreen() {
     if (reuploadClipId.current) enqueueUploads(projectId, [{ clipId: reuploadClipId.current, file }]);
   };
 
-  // actions: the right end of the top bar, the save state and Export once the editor state exists.
   const topBar = (actions) => (
     <TopBar>
       <Button variant="ghost" aria-label="Back to projects" onClick={() => navigate(ROUTES.projects)}>
@@ -144,8 +142,6 @@ export default function EditorScreen() {
   );
 }
 
-// Everything below the top bar that reads the editor state, inside EditorProvider: the player, the keys and autosave.
-// A seek asked for anywhere (a word, a paragraph time, a cut's Restore) moves the player.
 function EditorWorkspace({ projectId, items, tray, onAdd }) {
   const { state, spans, plan } = useEditor();
   const player = usePlayback({
@@ -161,8 +157,6 @@ function EditorWorkspace({ projectId, items, tray, onAdd }) {
     if (seekRequest.number) engine.seek(seekRequest.timelineMs);
   }, [engine, seekRequest]);
 
-  // A cut (words removed, a piece or a side deleted, a split, silences cut) stops playback, so the player waits at the
-  // cut point until Play is pressed again.
   const { removed, rangeCuts, splits } = state;
   useEffect(() => {
     engine.pause();

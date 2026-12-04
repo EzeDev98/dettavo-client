@@ -1,3 +1,4 @@
+// The transcript pane with its Transcript and Cuts tabs.
 import { useId, useMemo, useState } from 'react';
 import Bar from '@shared/components/ui/Bar.jsx';
 import Button from '@shared/components/ui/Button.jsx';
@@ -71,7 +72,6 @@ export default function TranscriptPane({ items, tray }) {
   );
 }
 
-// items: [{ clip, status }] from useClips. The rows update live from the same status as the tiles.
 function BeforeTimeline({ items }) {
   const live = items.filter((item) => item.status.live);
 

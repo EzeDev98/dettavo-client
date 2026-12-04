@@ -37,7 +37,6 @@
   animation: loading-dot var(--splash-dot-cycle) var(--ease-standard) infinite;
 }
 
-/* --loader-phase puts the dots on a shared clock (see LoadingScreen.jsx), so the copy in index.html and this one pulse in step. */
 .loading-screen__dot:nth-child(1) { animation-delay: var(--loader-phase, 0ms); }
 .loading-screen__dot:nth-child(2) { animation-delay: calc(var(--loader-phase, 0ms) + var(--splash-dot-cycle) / 3); }
 .loading-screen__dot:nth-child(3) { animation-delay: calc(var(--loader-phase, 0ms) + var(--splash-dot-cycle) * 2 / 3); }
@@ -55,7 +54,6 @@
   }
 }
 
-/* Reduced motion: the dots stay still. */
 @media (prefers-reduced-motion: reduce) {
   .loading-screen__dot {
     animation: none;
@@ -63,7 +61,6 @@
   }
 }
 
-/* Waiting inside the app: in the page instead of over it, with a smaller logo. */
 .loading-screen--page {
   position: absolute;
   z-index: auto;

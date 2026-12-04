@@ -1,3 +1,4 @@
+// Keeps an element mounted while its closing animation plays.
 import { useEffect, useState } from 'react';
 import { readTokenMs } from '@shared/utils/cssTime.js';
 

@@ -1,3 +1,4 @@
+// Reports files dragged over and dropped on the window.
 import { useEffect, useRef, useState } from 'react';
 
 const carriesFiles = (event) => Array.from(event.dataTransfer?.types ?? []).includes('Files');

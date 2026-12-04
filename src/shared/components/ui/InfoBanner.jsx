@@ -1,3 +1,4 @@
+// A banner with an emoji and a short message.
 import './InfoBanner.css';
 
 export default function InfoBanner({ emoji, role, children }) {

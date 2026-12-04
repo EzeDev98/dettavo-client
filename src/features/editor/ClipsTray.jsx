@@ -1,3 +1,4 @@
+// The Clips tray: every clip of the project, draggable onto the timeline.
 import { useEffect, useRef, useState } from 'react';
 import { Plus } from 'lucide-react';
 import { cx } from '@shared/utils/classNames.js';

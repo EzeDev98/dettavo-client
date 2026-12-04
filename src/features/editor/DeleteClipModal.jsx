@@ -1,3 +1,4 @@
+// Asks for confirmation before a clip is deleted.
 import Button from '@shared/components/ui/Button.jsx';
 import Modal from '@shared/components/ui/Modal.jsx';
 import { useToast } from '@shared/components/ui/toastContext.js';

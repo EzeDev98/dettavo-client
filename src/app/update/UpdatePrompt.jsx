@@ -1,3 +1,4 @@
+// Offers to load a newer build of the app when one is available.
 import { useEffect, useRef, useState } from 'react';
 import Modal from '@shared/components/ui/Modal.jsx';
 import Button from '@shared/components/ui/Button.jsx';

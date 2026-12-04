@@ -1,3 +1,4 @@
+// Focus trap, Escape to close and scroll lock for an open overlay.
 import { useEffect, useRef } from 'react';
 
 const FOCUSABLE =

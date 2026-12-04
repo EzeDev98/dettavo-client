@@ -18,7 +18,6 @@
     box-shadow var(--motion-fast) var(--ease-standard);
 }
 
-/* Invisible hit area larger than the visual size. */
 .ui-icon-button::before {
   content: "";
   position: absolute;

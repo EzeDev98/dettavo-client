@@ -62,7 +62,6 @@
   stroke-width: var(--icon-stroke);
 }
 
-/* Retry and Try again sit in the middle of the thumbnail, in the text colour. */
 .clip-tile__action { position: relative; color: var(--color-text); }
 
 .clip-tile__tag {
@@ -111,7 +110,6 @@
 
 .clip-tile__meta { color: var(--color-text-muted); }
 
-/* The dashed plus tile at the end of the row. */
 .clip-tile--add { cursor: pointer; }
 
 .clip-tile--add .clip-tile__thumb {

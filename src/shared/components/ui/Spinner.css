@@ -17,7 +17,6 @@
 @keyframes ui-spinner-rotate { to { transform: rotate(1turn); } }
 @keyframes ui-spinner-pulse { 50% { opacity: 0.35; } }
 
-/* Reduced motion: a slow pulse instead of a spin. */
 @media (prefers-reduced-motion: reduce) {
   .ui-spinner { animation: ui-spinner-pulse calc(var(--motion-fly) * 3) ease-in-out infinite; }
 }

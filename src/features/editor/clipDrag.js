@@ -1,3 +1,4 @@
+// Remembers the clip being dragged between the tray and the timeline.
 let current = null;
 
 export const startClipDrag = (drag) => {

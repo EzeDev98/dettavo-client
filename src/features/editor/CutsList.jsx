@@ -1,3 +1,4 @@
+// The Cuts tab: a list of every cut on the timeline.
 import { useMemo } from 'react';
 import Button from '@shared/components/ui/Button.jsx';
 import { formatTimecode } from '@shared/utils/formatting.js';

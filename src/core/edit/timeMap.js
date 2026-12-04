@@ -1,6 +1,6 @@
+// Converts between clip time, timeline time and edited time.
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
-// Timeline time to { clipId, clipMs }, or null for an empty timeline. The very end belongs to the last clip.
 export function timelineToClip(spans, timelineMs) {
   if (!spans.length) return null;
   const time = clamp(timelineMs, 0, spans[spans.length - 1].timelineEndMs);
@@ -8,14 +8,11 @@ export function timelineToClip(spans, timelineMs) {
   return { clipId: span.clipId, clipMs: time - span.timelineStartMs };
 }
 
-// Clip time to timeline time, or null if the clip is not on the timeline.
 export function clipToTimeline(spans, clipId, clipMs) {
   const span = spans.find((candidate) => candidate.clipId === clipId);
   return span ? span.timelineStartMs + clamp(clipMs, 0, span.durationMs) : null;
 }
 
-// Timeline time to edited time: the length of every cut before it, in its clip and in every earlier timeline clip,
-// is taken off. A time inside a cut maps to the point where the cut joins.
 export function timelineToEdited(plan, timelineMs) {
   const time = clamp(timelineMs, 0, plan.timelineMs);
   let cutBefore = 0;
@@ -26,14 +23,11 @@ export function timelineToEdited(plan, timelineMs) {
   return time - cutBefore;
 }
 
-// Source (clip) time to edited time, or null if the clip is not on the timeline.
 export function clipToEdited(plan, spans, clipId, clipMs) {
   const timelineMs = clipToTimeline(spans, clipId, clipMs);
   return timelineMs === null ? null : timelineToEdited(plan, timelineMs);
 }
 
-// The token playing at a timeline time: its index, or -1 past the end. Tokens are in timeline order, so a binary
-// search.
 export function tokenIndexAt(tokens, timelineMs) {
   let low = 0;
   let high = tokens.length - 1;
@@ -47,9 +41,6 @@ export function tokenIndexAt(tokens, timelineMs) {
   return -1;
 }
 
-// The time the timeline is drawn in. With Skip cuts on it is edited time: cut parts take no space, so the timeline is
-// as long as what plays and exports. With Skip cuts off it is timeline time, with the cuts drawn over it.
-// Returns { edited, totalMs, toAxis(timelineMs), fromAxis(axisMs) -> timelineMs }. fromAxis never lands inside a cut.
 export function timelineAxis(plan, skipCuts) {
   if (!skipCuts) {
     return { edited: false, totalMs: plan.timelineMs, toAxis: (timelineMs) => timelineMs, fromAxis: (axisMs) => axisMs };
@@ -62,8 +53,6 @@ export function timelineAxis(plan, skipCuts) {
   };
 }
 
-// Edited time back to { clipId, clipMs, timelineMs }: always a kept moment, never inside a cut. null when nothing is
-// kept. The very end belongs to the last keep segment.
 export function editedToTimeline(plan, editedMs) {
   const segments = plan.keepSegments;
   if (!segments.length) return null;

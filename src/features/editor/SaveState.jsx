@@ -1,3 +1,4 @@
+// Shows whether the edits are saved, saving or failing to save.
 import { cx } from '@shared/utils/classNames.js';
 import { useEditor } from './editorContext.js';
 

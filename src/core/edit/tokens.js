@@ -1,3 +1,4 @@
+// Builds the word and pause tokens of the clips on the timeline.
 export const leadInId = (clipId) => `${clipId}/g:start`;
 export const wordTokenId = (clipId, wordId) => `${clipId}/${wordId}`;
 export const pauseTokenId = (clipId, wordId) => `${clipId}/g:${wordId}`;
@@ -21,7 +22,6 @@ export function timelineSpans(clips, timeline) {
   return spans;
 }
 
-// The paragraph id of each word, by index.
 function paragraphIdsOf(transcript) {
   const words = transcript.words ?? [];
   const indexOf = new Map(words.map((word, index) => [word.id, index]));
@@ -62,7 +62,6 @@ export function buildTokens(clips, timeline) {
     });
     words.forEach((word, index) => {
       push({ id: wordTokenId(clipId, word.id), kind: 'word', text: word.text, startMs: word.startMs, endMs: word.endMs, paragraphId: paragraphIds[index] });
-      // The gap to the next word, or the tail to the clip's end after the last word.
       const nextStartMs = index + 1 < words.length ? words[index + 1].startMs : durationMs;
       push({ id: pauseTokenId(clipId, word.id), kind: 'pause', startMs: word.endMs, endMs: Math.max(word.endMs, nextStartMs), paragraphId: paragraphIds[index] });
     });

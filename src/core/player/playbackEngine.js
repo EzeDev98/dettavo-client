@@ -1,12 +1,10 @@
+// Plays the timeline across clips, skipping cuts when asked.
 const SKIP_LEAD_MS = 30;
-// The active clip counts as finished this close to its last kept moment.
 const END_SLACK_MS = 15;
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
 export class PlaybackEngine {
-  // proxyUrl(clipId): where a clip's playback file is. onView(changes): what the screen shows changed
-  // ({ playing, clipId, width, height, skipCuts }).
   constructor({ proxyUrl, onView }) {
     this.proxyUrl = proxyUrl;
     this.onView = onView;
@@ -45,11 +43,9 @@ export class PlaybackEngine {
         if (this.playing) element.play().catch(() => {});
       }
     });
-    // A new element (the stage appeared, or came back): put both clips in place again.
     if (this.spans.length) this.seek(this.timeMs);
   }
 
-  // spans from timelineSpans, plan from editPlan, clips: the project's clips. Called whenever any of them changes.
   setData({ spans, plan, clips }) {
     const currentClipId = this.spans[this.spanIndex]?.clipId ?? null;
     this.spans = spans;
@@ -59,7 +55,6 @@ export class PlaybackEngine {
     plan.cuts.forEach((cut) => this.listFor(this.cutsByClip, cut.clipId).push(cut));
     plan.keepSegments.forEach((segment) => this.listFor(this.keepsByClip, segment.clipId).push(segment));
 
-    // The playing clip may have moved along the timeline, or left it.
     const index = spans.findIndex((span) => span.clipId === currentClipId);
     if (index >= 0) {
       this.spanIndex = index;
@@ -78,7 +73,6 @@ export class PlaybackEngine {
     this.onView({ skipCuts: on });
   }
 
-  // listener(timelineMs) runs on every frame while playing and after every seek. Returns the unsubscribe function.
   subscribe(listener) {
     this.listeners.add(listener);
     listener(this.timeMs);
@@ -174,8 +168,6 @@ export class PlaybackEngine {
     this.frame = requestAnimationFrame(this.tick);
   };
 
-  // The join: the waiting element takes over, already at the next clip's first kept moment, and the free one loads
-  // the clip after that.
   handOver() {
     const next = this.nextPlayable(this.spanIndex);
     if (next === null) {
@@ -216,7 +208,6 @@ export class PlaybackEngine {
     this.listeners.forEach((listener) => listener(this.timeMs));
   }
 
-  // The active element's time in its clip, or where it is about to be while its file loads.
   clipTime() {
     const slot = this.slots[this.active];
     if (slot.pendingMs !== null) return slot.pendingMs;
@@ -241,7 +232,6 @@ export class PlaybackEngine {
     }
   }
 
-  // The other element waits on the next playable clip, paused at its first kept moment.
   prepareNext(index) {
     const next = this.nextPlayable(index);
     if (next === null) return;
@@ -251,7 +241,6 @@ export class PlaybackEngine {
     slot.element?.pause();
   }
 
-  // A clip can play once its proxy exists; with Skip cuts on it also needs something kept.
   playable(span) {
     return Boolean(this.clips.get(span.clipId)?.artifacts?.proxy);
   }
@@ -275,7 +264,6 @@ export class PlaybackEngine {
     return keeps?.length ? keeps[keeps.length - 1].endMs : null;
   }
 
-  // The cut of this clip that clipMs is inside, or within leadMs before. Cuts are sorted, so a binary search.
   cutAt(clipId, clipMs, leadMs) {
     const cuts = this.cutsByClip.get(clipId);
     if (!cuts?.length) return null;

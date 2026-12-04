@@ -34,7 +34,6 @@
   padding-bottom: var(--gutter);
 }
 
-/* On a card, the banners, cards, commands and fields inside take the page colour so they stand apart from it. */
 .ui-flow__screen--card .ui-flow__inner { padding-bottom: var(--gutter); }
 
 .ui-flow__screen--card .ui-flow__group {
@@ -94,7 +93,6 @@
   animation: pop var(--motion-fly) var(--ease-out) both;
 }
 
-/* Reduced motion: everything is simply there. The Spinner keeps its own slow pulse. */
 @media (prefers-reduced-motion: reduce) {
   .ui-flow *:not(.ui-spinner) { animation: none !important; }
 }

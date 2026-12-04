@@ -11,7 +11,6 @@
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <link rel="preload" href="/icons/icon-512.png" as="image" />
     <link rel="preload" href="/fonts/red-hat-text-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <!-- The loading screen below, styled here so it looks the same in dev (where the stylesheet arrives with the script) as in production. Same values as LoadingScreen.css and tokens.css: change them together. -->
     <style>
       :root { color-scheme: dark; --s-bg: #1e1e1e; --s-text: #8b8b8b; --s-dot: #d4d4d4; }
       html { background: var(--s-bg); }
@@ -30,13 +29,9 @@
   </head>
   <body>
     <div id="root">
-      <!-- Shown until the app mounts. Keep identical to LoadingScreen.jsx so the hand-over is invisible. -->
       <div class="loading-screen" role="status" aria-label="Loading Dettavo"><img class="loading-screen__logo" src="/icons/icon-512.png" alt="" width="512" height="512" /><p class="loading-screen__tagline">Edit a recording by editing its words.</p><span class="loading-screen__dots" aria-hidden="true"><span class="loading-screen__dot"></span><span class="loading-screen__dot"></span><span class="loading-screen__dot"></span></span></div>
     </div>
     <script>
-      // Marks when this loading screen first showed: the start holds it for a minimum time counted from here (StartupGate.jsx).
-      // It also starts the dots on the page clock, so the React copy that replaces this one carries on in step.
-      // 1500 is one dot cycle: same as DOT_CYCLE_MS in loadingContent.js and --splash-dot-cycle in tokens.css.
       (function () {
         var now = performance.now();
         window.__loadingShownAt = now;

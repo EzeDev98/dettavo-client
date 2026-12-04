@@ -1,3 +1,4 @@
+// Setup screen: one card per required tool, with the command that installs them.
 import { useNavigate } from 'react-router';
 import FlowScreen, { FlowHero } from '@shared/components/layout/FlowScreen.jsx';
 import Button from '@shared/components/ui/Button.jsx';
@@ -10,8 +11,6 @@ import { useRefreshSystemStatus } from './systemStatus.js';
 
 const found = (...details) => [SETUP_COPY.found, ...details.filter(Boolean)].join(' · ');
 
-// One card per tool, from GET /system/status. FFmpeg counts as found only when it is 7 or newer with every encoder
-// Dettavo needs; otherwise its card says what it lacks.
 function toolCards(status) {
   const encoders = Object.entries(status.encoders ?? {});
   const encoderName = (name) => ENCODER_NAMES[name] ?? name;

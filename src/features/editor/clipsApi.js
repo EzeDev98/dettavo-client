@@ -1,10 +1,10 @@
+// Mutations that retry or delete a clip.
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { httpClient } from '@core/http/httpClient.js';
 import { endpoints } from '@core/http/endpoints.js';
 import { queryKeys } from '@core/data/queryKeys.js';
 import { forgetUpload } from '@core/upload/uploadManager.js';
 
-// Retry: preparing again rebuilds the cache and then transcribes; transcribing again resumes from finished chunks.
 export function useRetryClip(projectId) {
   const queryClient = useQueryClient();
   return useMutation({
@@ -15,13 +15,11 @@ export function useRetryClip(projectId) {
   });
 }
 
-// The server takes the clip off the timeline, drops its cuts and trims, cancels its jobs and deletes its folder.
 export function useDeleteClip(projectId) {
   const queryClient = useQueryClient();
   const detailKey = queryKeys.projects.detail(projectId);
   return useMutation({
     mutationFn: (clipId) => {
-      // An upload still running for the clip is stopped first, so it does not hold the clip open.
       forgetUpload(projectId, clipId);
       return httpClient.delete(endpoints.clip(projectId, clipId));
     },

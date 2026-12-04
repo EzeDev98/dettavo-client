@@ -32,7 +32,6 @@
 
 .video-stage--audio { background: var(--color-audio-stage); }
 
-/* Both players fill the stage; only the active one shows. The placeholder icon sits behind them. */
 .video-stage__video {
   position: absolute;
   inset: 0;
@@ -89,7 +88,6 @@
   align-self: stretch;
 }
 
-/* The time sits at the pane's right edge, level with the buttons. */
 .transport__time {
   position: absolute;
   right: 0;

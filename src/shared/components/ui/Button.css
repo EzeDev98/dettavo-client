@@ -32,7 +32,6 @@
 .ui-button--block { width: 100%; height: var(--button-height-block); }
 .ui-button--export { height: var(--button-height-export); }
 
-/* An icon beside the label (Export's download arrow) follows the icon tokens. */
 .ui-button__label svg { width: var(--icon-size); height: var(--icon-size); stroke-width: var(--icon-stroke); }
 
 @media (hover: hover) {
@@ -45,7 +44,6 @@
   }
 }
 
-/* base.css focus rule has zero specificity, so a variant's border-color would beat it. Restate it here. */
 .ui-button:focus-visible {
   border-color: var(--focus-border);
   box-shadow: 0 0 0 var(--focus-ring-size) var(--focus-ring-color);

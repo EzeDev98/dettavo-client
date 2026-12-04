@@ -1,3 +1,4 @@
+// Layout pieces of the component gallery: section, row and sample.
 import { cx } from '@shared/utils/classNames.js';
 
 export function Section({ title, note, children }) {

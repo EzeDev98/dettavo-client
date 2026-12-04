@@ -1,3 +1,4 @@
+// Builds the rows of the transcript: dividers, paragraphs and clip states.
 import { soundMs } from '@core/edit/silences.js';
 
 export function transcriptRows(tokens, spans, cutIds) {

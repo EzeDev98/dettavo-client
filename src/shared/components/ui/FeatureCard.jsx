@@ -1,3 +1,4 @@
+// A card that describes one feature, and the list that holds such cards.
 import './FeatureCard.css';
 import EmojiTile from './EmojiTile.jsx';
 import { cx } from '@shared/utils/classNames.js';

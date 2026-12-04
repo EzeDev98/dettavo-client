@@ -1,3 +1,4 @@
+// Holds the loading screen until the font, the minimum time and the first route decision are ready.
 import { useEffect, useRef, useState } from 'react';
 import { run } from '@core/motion/motion.js';
 import { detectInstalledApp } from '@core/pwa/isPWAInstalled.js';
@@ -7,7 +8,6 @@ import { decideRoute } from './decideRoute.js';
 
 
 const MIN_VISIBLE_MS = 3000;
-// Longest the start waits for the font. After this it carries on without it.
 const FONT_WAIT_MS = 1500;
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -18,12 +18,11 @@ async function untilReady() {
 }
 
 export default function StartupGate({ children }) {
-  const [phase, setPhase] = useState('loading'); // 'loading' | 'revealing' | 'done'
+  const [phase, setPhase] = useState('loading');
   const screen = useRef(null);
 
   useEffect(() => {
     let cancelled = false;
-    // The decision starts at once, alongside the wait for the font and the minimum time, so neither delays the other.
     Promise.all([untilReady(), detectInstalledApp().then(decideRoute).catch(() => null)]).then(([, destination]) => {
       if (cancelled) return;
       if (destination && window.location.pathname === ROUTES.onboarding) {
@@ -36,7 +35,6 @@ export default function StartupGate({ children }) {
     };
   }, []);
 
-  // The first screen is now mounted under the loading screen. Give it one frame to paint, then fade the cover away.
   useEffect(() => {
     if (phase !== 'revealing') return undefined;
     let cancelled = false;

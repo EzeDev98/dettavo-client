@@ -1,3 +1,4 @@
+// The video stage with the caption, time and playback controls.
 import { useCallback, useMemo, useRef } from 'react';
 import { AudioLines, FastForward, Pause, Play, Rewind, SkipBack, SkipForward, SquarePlay } from 'lucide-react';
 import IconButton from '@shared/components/ui/IconButton.jsx';
@@ -10,7 +11,6 @@ import './video-pane.css';
 
 const NUDGE_MS = 5000;
 
-// The words of each paragraph, by "<clipId>/<paragraphId>", as token indexes: the caption shows one of them.
 function paragraphWords(tokens) {
   const words = new Map();
   tokens.forEach((token, index) => {
@@ -36,7 +36,6 @@ export default function VideoPane() {
   const captionRef = useRef(null);
   const captionKey = useRef(null);
   const words = useMemo(() => paragraphWords(state.tokens), [state.tokens]);
-  // Stable refs, so React hands each element to the engine once.
   const attachFirst = useCallback((element) => engine.attach(0, element), [engine]);
   const attachSecond = useCallback((element) => engine.attach(1, element), [engine]);
 

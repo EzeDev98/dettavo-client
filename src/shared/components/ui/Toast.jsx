@@ -1,3 +1,4 @@
+// One toast message.
 import { CircleAlert, CircleCheck, X } from 'lucide-react';
 import './Toast.css';
 import Button from './Button.jsx';
@@ -6,7 +7,6 @@ import { cx } from '@shared/utils/classNames.js';
 
 const ICONS = { success: CircleCheck, error: CircleAlert };
 
-// Rendered by ToastProvider; screens call useToast() instead of using this directly.
 export default function Toast({ tone = 'neutral', message, action, leaving = false, onDismiss }) {
   const Icon = ICONS[tone];
 

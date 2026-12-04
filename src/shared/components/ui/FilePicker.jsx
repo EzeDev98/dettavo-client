@@ -1,3 +1,4 @@
+// A hidden file input opened from code.
 export default function FilePicker({ ref, onFiles, accept = 'video/*,audio/*', multiple = true }) {
   const handleChange = (event) => {
     const files = Array.from(event.target.files ?? []);

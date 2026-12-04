@@ -21,7 +21,6 @@
 .toolbar__spacer { flex: 1; }
 .toolbar__muted { color: var(--color-text-muted); }
 
-/* The ruler, the track and the playhead over both. */
 .timeline {
   position: relative;
   margin: 0 var(--gutter) var(--card-pad);
@@ -66,8 +65,6 @@
   border-radius: var(--menu-radius);
 }
 
-/* The filmstrips and waveforms, drawn under the blocks (timelineDrawing.js reads their sizes and colours from the
-   tokens). */
 .timeline-canvas {
   position: absolute;
   inset: 0;
@@ -107,8 +104,6 @@
   pointer-events: none;
 }
 
-/* The pieces of a clip between its splits: a dark line where one ends, a white outline round the selected one
-   (CapCut style). */
 .timeline-piece {
   position: absolute;
   top: 0;
@@ -155,7 +150,6 @@
   background: var(--color-accent);
 }
 
-/* The playhead runs from the top of the ruler to the bottom of the track; its handle in the ruler can be dragged. */
 .timeline-playhead {
   z-index: 3;
   left: 0;
@@ -169,7 +163,10 @@
   width: var(--playhead-handle-width);
   height: var(--playhead-handle-height);
   background: var(--color-playhead);
-  border-radius: var(--menu-radius) var(--menu-radius) 0 0;
+  border-top-left-radius: var(--menu-radius);
+  border-top-right-radius: var(--menu-radius);
+  border-bottom-right-radius: 0;
+  border-bottom-left-radius: 0;
   clip-path: polygon(0 0, 100% 0, 100% 65%, 50% 100%, 0 65%);
   cursor: ew-resize;
   pointer-events: auto;

@@ -1,3 +1,4 @@
+// Development page that shows every shared component in its states.
 import { useState } from 'react';
 import { Download, Play, Redo2, Scissors, Undo2 } from 'lucide-react';
 import './gallery.css';
@@ -206,7 +207,6 @@ function OverlaysSection() {
   );
 }
 
-// Dev only (see App.jsx). Every shared component in every state, in the dark palette.
 export default function ComponentGallery() {
   return (
     <ToastProvider>

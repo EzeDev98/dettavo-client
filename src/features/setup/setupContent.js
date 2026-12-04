@@ -1,3 +1,4 @@
+// The words of the Setup and Service down screens.
 export const INSTALL_TOOLS_COMMAND = './scripts/install-tools.sh';
 
 export const SETUP_COPY = {
@@ -25,7 +26,6 @@ export const TOOLS = {
   model: { emoji: '🧠', name: 'Speech model', description: 'small.en, about 466 MB' },
 };
 
-// The FFmpeg encoders Dettavo needs, as the Setup card names them.
 export const ENCODER_NAMES = {
   h264_videotoolbox: 'VideoToolbox',
   libx264: 'libx264',

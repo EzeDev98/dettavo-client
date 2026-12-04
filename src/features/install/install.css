@@ -15,7 +15,6 @@
   color: var(--color-accent);
 }
 
-/* Onboarding demo: the transcript line, then the cut card. */
 .onboarding__demo {
   display: flex;
   flex-direction: column;
@@ -77,10 +76,8 @@
   animation: onboarding-tap var(--demo-tap-duration) ease var(--demo-tap-delay) both;
 }
 
-/* Get started: the arrow nudges toward the next screen. */
 .onboarding__nudge { animation: onboarding-nudge var(--nudge-duration) ease-in-out infinite; }
 
-/* Install hero: the arrow flies into the laptop. */
 .install__feed {
   display: flex;
   align-items: center;
@@ -106,7 +103,6 @@
   animation: install-receive var(--motion-loop) ease-in-out infinite;
 }
 
-/* Hand-off: the line under the banner once the tab could not close itself. */
 .install__note {
   text-align: center;
   font-size: var(--text-sm);

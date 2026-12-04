@@ -1,3 +1,4 @@
+// Queries for each timeline clip's audio levels and filmstrip.
 import { useMemo } from 'react';
 import { useQueries } from '@tanstack/react-query';
 import { queryKeys } from '@core/data/queryKeys.js';
@@ -5,10 +6,8 @@ import { apiUrl } from '@core/http/apiUrl.js';
 import { httpClient } from '@core/http/httpClient.js';
 import { endpoints } from '@core/http/endpoints.js';
 
-// While the server makes a filmstrip, its layout is asked for again this often.
 const FILMSTRIP_POLL_MS = 2000;
 
-// Which version of a clip's cache the media belong to: a rebuilt cache has new files, so they are fetched again.
 const versionOf = (clip) => `${clip.artifacts?.audio16k ?? ''}|${clip.artifacts?.proxy ?? ''}|${clip.source?.durationMs ?? 0}`;
 
 async function fetchLevels(projectId, clipId) {
@@ -25,11 +24,8 @@ const levelsQuery = (projectId, clip) => ({
   retry: 1,
 });
 
-// Defined once, so useQueries hands back the same array until a clip's levels arrive or change.
 const loadedLevels = (results) => results.map((result) => result.data ?? null);
 
-// Each timeline clip's audio levels, by clip id: what the edit plan needs to put cut edges on quiet spots.
-// The Map only changes when the levels or the timeline's clips do.
 export function useClipLevels(projectId, clips, timeline) {
   const onTimeline = new Set(timeline);
   const timelineClips = clips.filter((clip) => onTimeline.has(clip.id));

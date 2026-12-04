@@ -1,3 +1,4 @@
+// Shown while the local service is not running.
 import FlowScreen, { FlowHero } from '@shared/components/layout/FlowScreen.jsx';
 import CommandLine from '@shared/components/ui/CommandLine.jsx';
 import Spinner from '@shared/components/ui/Spinner.jsx';

@@ -1,13 +1,12 @@
+// Runs Web Animations with the motion tokens and honours reduced motion.
 import { readTokenMs } from '@shared/utils/cssTime.js';
 
 const reducedQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 export const isReducedMotion = () => reducedQuery.matches;
 
-// 'fast' | 'base' | 'fly' | 'reveal' read --motion-<name>. A number is used as milliseconds.
 const toMs = (duration) => (typeof duration === 'number' ? duration : readTokenMs(`--motion-${duration}`));
 
-// 'standard' | 'out' read --ease-<name>. Anything else (for example 'linear') is passed through as written.
 const toEasing = (ease) =>
   ease === 'standard' || ease === 'out'
     ? getComputedStyle(document.documentElement).getPropertyValue(`--ease-${ease}`).trim()

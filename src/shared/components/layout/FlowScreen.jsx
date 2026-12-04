@@ -1,11 +1,10 @@
+// Centred layout of the first-run screens.
 import { useEffect } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import './FlowScreen.css';
 import IconButton from '@shared/components/ui/IconButton.jsx';
 import { cx } from '@shared/utils/classNames.js';
 
-// Files dropped on a first-run screen are ignored: there is no project to add them to yet, and the browser would
-// otherwise open the file in place of the app.
 function useIgnoreFileDrops() {
   useEffect(() => {
     const ignore = (event) => event.preventDefault();

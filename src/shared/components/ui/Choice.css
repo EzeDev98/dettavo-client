@@ -18,7 +18,6 @@
   margin-block: calc((var(--leading-sm) - var(--icon-size)) / 2);
 }
 
-/* The real input sits invisibly over the box, so it keeps focus, keyboard and screen-reader behaviour. */
 .ui-choice__input {
   position: absolute;
   inset: 0;
@@ -45,7 +44,6 @@
     box-shadow var(--motion-fast) var(--ease-standard);
 }
 
-/* The radio is the only round shape in the app. */
 .ui-choice--radio .ui-choice__box { border-radius: 50%; }
 
 .ui-choice__tick {

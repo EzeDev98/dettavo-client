@@ -1,3 +1,4 @@
+// Export dialog: format choice, progress, and the finished file.
 import { useEffect, useMemo, useState } from 'react';
 import Bar from '@shared/components/ui/Bar.jsx';
 import Button from '@shared/components/ui/Button.jsx';
@@ -22,7 +23,7 @@ const ACTIVE = new Set(['QUEUED', 'RUNNING']);
 export default function ExportDialog({ projectId, open, onClose, jobs }) {
   const { state, plan } = useEditor();
   const [format, setFormat] = useState(loadExportFormat);
-  const [phase, setPhase] = useState('idle'); // idle, saving, starting, running, finishing, done, failed
+  const [phase, setPhase] = useState('idle');
   const [jobId, setJobId] = useState(null);
   const [startedJob, setStartedJob] = useState(null);
   const [error, setError] = useState(null);
@@ -39,7 +40,6 @@ export default function ExportDialog({ projectId, open, onClose, jobs }) {
   const chosenLabel = FORMATS.find((option) => option.value === chosen).label;
   const editsWaiting = state.changeCount !== state.savedChangeCount || state.saveState === 'saving';
 
-  // The job this dialog follows: the one it started, or an export already running when it opened.
   const job = jobId
     ? jobs.find((candidate) => candidate.id === jobId) ?? startedJob
     : jobs.find((candidate) => candidate.type === 'EXPORT' && ACTIVE.has(candidate.status));
@@ -62,7 +62,6 @@ export default function ExportDialog({ projectId, open, onClose, jobs }) {
     }
   }, [job, jobId]);
 
-  // A finished export is the newest file in the project's exports.
   useEffect(() => {
     if (phase !== 'finishing') return;
     listExports(projectId)
@@ -90,10 +89,8 @@ export default function ExportDialog({ projectId, open, onClose, jobs }) {
     }
   };
 
-  // Edits made just before Export are saved first.
   useEffect(() => {
     if (phase === 'saving' && !editsWaiting) begin();
-    // begin reads the latest format and project; only the save finishing matters here.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [phase, editsWaiting]);
 

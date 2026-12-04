@@ -1,3 +1,4 @@
+// Shown in the browser tab after installing: tells the person to continue in the app.
 import { useEffect, useRef, useState } from 'react';
 import FlowScreen, { FlowHero } from '@shared/components/layout/FlowScreen.jsx';
 import Button from '@shared/components/ui/Button.jsx';

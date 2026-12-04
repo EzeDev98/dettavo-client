@@ -1,3 +1,4 @@
+// Home: the add button, file drop and the grid of projects.
 import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useQueryClient } from '@tanstack/react-query';

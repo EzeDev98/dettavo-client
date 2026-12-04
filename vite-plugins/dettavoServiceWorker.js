@@ -1,8 +1,8 @@
+// Vite plugin that stamps the build id and precache list into the service worker and writes version.json.
 import { execSync } from 'node:child_process';
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-// index.html is never precached: page loads always go to the network.
 const NEVER_PRECACHE = new Set(['sw.js', 'version.json', 'index.html']);
 const SKIPPED_FILE = /\.(map|txt)$|(^|\/)\.gitkeep$/;
 
@@ -13,19 +13,16 @@ function listFiles(dir, base = '') {
   });
 }
 
-// 202611111215-a1b2c3d: minute of the build, then the commit.
 export function makeBuildId(root) {
   const stamp = new Date().toISOString().replace(/\D/g, '').slice(0, 12);
   let commit = 'nogit';
   try {
     commit = execSync('git rev-parse --short HEAD', { cwd: root, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim();
   } catch {
-    // Not a git checkout: the timestamp alone still makes the id unique.
   }
   return `${stamp}-${commit}`;
 }
 
-// Fails the build loudly if a marker is missing, instead of shipping an unstamped worker.
 function replaceOnce(text, marker, value, file) {
   if (!text.includes(marker)) throw new Error(`${file}: marker ${marker} not found.`);
   return text.replace(marker, () => value);

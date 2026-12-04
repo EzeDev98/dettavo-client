@@ -1,3 +1,4 @@
+// Works out the label, tone and action a clip tile shows from its state, job and upload.
 import { formatDuration, formatTimeLeft } from '@shared/utils/formatting.js';
 
 
@@ -46,13 +47,10 @@ export function clipStatus({ clip, upload, uploadsAhead = 0, job, lastJob, onTim
 
   const duration = clip.source?.durationMs ? formatDuration(clip.source.durationMs) : '';
   switch (clip.state) {
-    // A finished upload whose clip has not been fetched again yet is already preparing on the server.
     case 'EMPTY': return upload?.status === 'done' ? running('Preparing') : UPLOAD_STOPPED;
-    // Uploading from another tab or window: only that one knows how far it is.
     case 'UPLOADING': return upload?.status === 'done' ? running('Preparing') : { tag: 'Uploading', meta: 'Please wait', live: true };
     case 'PREPARING': return running('Preparing');
     case 'TRANSCRIBING': return running('Transcribing');
-    // A prepared clip is queued for transcription at once; it waits here only if its transcription was cancelled.
     case 'PREPARED':
       return lastJob?.type === 'TRANSCRIBE' && lastJob.status === 'CANCELLED'
         ? { tag: 'Not transcribed', tone: 'error', meta: 'Transcription stopped', action: 'retry', retryWith: 'transcribe' }

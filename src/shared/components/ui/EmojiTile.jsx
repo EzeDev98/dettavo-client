@@ -1,3 +1,4 @@
+// An emoji in a tile.
 import './EmojiTile.css';
 
 export default function EmojiTile({ emoji }) {

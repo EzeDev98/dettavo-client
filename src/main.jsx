@@ -1,3 +1,4 @@
+// Entry point: loads the styles, starts the service worker and update checks, and mounts the app.
 import '@core/pwa/installPrompt.js';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';

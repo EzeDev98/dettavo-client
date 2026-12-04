@@ -1,3 +1,4 @@
+// Creates the playback engine for the editor and exposes its state to React.
 import { useEffect, useMemo, useState } from 'react';
 import { PlaybackEngine } from './playbackEngine.js';
 
@@ -12,7 +13,6 @@ export default function usePlayback({ proxyUrl, spans, plan, clips }) {
     engine.setData({ spans, plan, clips });
   }, [engine, spans, plan, clips]);
 
-  // Leaving the editor stops the sound.
   useEffect(() => () => engine.pause(), [engine]);
 
   return useMemo(() => ({ ...view, engine }), [view, engine]);

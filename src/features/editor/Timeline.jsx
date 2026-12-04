@@ -1,3 +1,4 @@
+// The timeline: clip blocks with waveform and filmstrip, ruler and playhead.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { cx } from '@shared/utils/classNames.js';
 import { formatClock, formatTimecode } from '@shared/utils/formatting.js';
@@ -71,15 +72,12 @@ export function Timeline({ projectId, view, axis, waveGain = 1 }) {
   const empty = spans.length === 0;
   const { tokens, selection, pieceSelection } = state;
 
-  // The filmstrips and waveforms follow every zoom, pan, resize and edit; drawing them is cheap.
   useEffect(() => {
     if (canvasRef.current) drawTimeline(canvasRef.current, view, stretches, media, waveGain);
   });
 
   const visible = (startMs, endMs) => endMs > view.startMs && startMs < view.startMs + view.spanMs;
 
-  // The playhead moves every frame outside React. While playing, a zoomed view pages forward once it passes 90 % of
-  // the width; any other move to a time out of view (a seek from the transcript) centres the view on it.
   const placePlayhead = (now, current) => {
     const fraction = (now - current.startMs) / current.spanMs;
     const element = playheadRef.current;
@@ -90,7 +88,6 @@ export function Timeline({ projectId, view, axis, waveGain = 1 }) {
     return fraction;
   };
 
-  // A zoom, a pan, a resize or a change of axis moves the playhead too.
   useEffect(() => {
     placePlayhead(axis.toAxis(engine.timeMs), view);
   });
@@ -106,7 +103,6 @@ export function Timeline({ projectId, view, axis, waveGain = 1 }) {
     else if (!isPlaying && (fraction > 1 || fraction < 0)) current.reveal(at, 'centre');
   });
 
-  // Wheel and pinch need a listener that is not passive, so they can stop the page from scrolling.
   useEffect(() => {
     const element = view.element.current;
     if (!element) return undefined;
@@ -129,7 +125,6 @@ export function Timeline({ projectId, view, axis, waveGain = 1 }) {
     return () => element.removeEventListener('wheel', onWheel);
   }, [view.element]);
 
-  // Scrubbing: press seeks, dragging keeps seeking, across clip joins too. A press on a block may also start a drag.
   useEffect(() => {
     const onMove = (event) => {
       const { view: current, axis: currentAxis } = latest.current;
@@ -146,7 +141,6 @@ export function Timeline({ projectId, view, axis, waveGain = 1 }) {
     };
   }, [engine]);
 
-  // A drag that ends anywhere (dropped elsewhere, or cancelled) clears the marker.
   useEffect(() => {
     const onDragEnd = () => {
       setInsertAt(null);
@@ -157,8 +151,6 @@ export function Timeline({ projectId, view, axis, waveGain = 1 }) {
     return () => window.removeEventListener('dragend', onDragEnd);
   }, []);
 
-  // A press on a block is left to it (a click selects a piece, a drag moves the clip); anywhere else it scrubs, and
-  // playback stops until Play is pressed again.
   const onMouseDown = (event) => {
     if (event.button !== 0 || empty || event.target.closest('.timeline-block')) return;
     event.preventDefault();
@@ -170,7 +162,6 @@ export function Timeline({ projectId, view, axis, waveGain = 1 }) {
   const isSelected = (piece) => pieceSelection?.clipId === piece.clipId
     && pieceSelection.startMs === piece.startMs && pieceSelection.endMs === piece.endMs;
 
-  // Each timeline clip where it is drawn: { span, startMs, endMs } in the axis's time.
   const blocks = spans.map((span) => ({ span, startMs: axis.toAxis(span.timelineStartMs), endMs: axis.toAxis(span.timelineEndMs) }));
 
   const insertionIndex = (event, clipId) => {
@@ -209,7 +200,6 @@ export function Timeline({ projectId, view, axis, waveGain = 1 }) {
     setDraggingClipId(clipId);
   };
 
-  // The accent line: at the start of the clip it would go before, or at the end of the timeline.
   let markerMs = null;
   if (insertAt !== null) {
     const drag = currentClipDrag();
@@ -217,7 +207,6 @@ export function Timeline({ projectId, view, axis, waveGain = 1 }) {
     markerMs = insertAt < rest.length ? rest[insertAt].startMs : axis.totalMs;
   }
 
-  // A selection that lies wholly inside cuts takes no space in edited time, so it has no band.
   const band = selection
     ? { startMs: axis.toAxis(tokens[selection.first].timelineStartMs), endMs: axis.toAxis(tokens[selection.last].timelineEndMs) }
     : null;

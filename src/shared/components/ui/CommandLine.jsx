@@ -1,10 +1,10 @@
+// A terminal command with a copy button.
 import { useEffect, useState } from 'react';
 import { Check, Copy } from 'lucide-react';
 import './CommandLine.css';
 import FieldLabel from './FieldLabel.jsx';
 import IconButton from './IconButton.jsx';
 
-// How long the copy button shows its tick after copying.
 const COPIED_MS = 1200;
 
 export default function CommandLine({ label, command }) {

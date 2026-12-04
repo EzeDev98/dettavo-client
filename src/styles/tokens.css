@@ -37,7 +37,7 @@
   --p-pause-trimmed: rgba(95, 196, 162, 0.1);
   --p-scrim: rgba(0, 0, 0, 0.5);
 
-  --color-canvas: var(--p-canvas); /* the window behind Home's and the editor's panels (CapCut style) */
+  --color-canvas: var(--p-canvas);
   --color-bg: var(--p-bg);
   --color-surface: var(--p-surface);
   --color-raise: var(--p-raise);
@@ -48,7 +48,7 @@
   --color-field-line: var(--p-field);
   --color-brand: var(--p-text);
   --color-brand-hover: var(--p-white);
-  --color-on-brand: var(--p-on-accent); /* dark text on the white accent */
+  --color-on-brand: var(--p-on-accent);
   --color-accent: var(--p-text);
   --color-hover: var(--p-hover);
   --color-focus-tint: var(--p-focus-tint);
@@ -59,21 +59,18 @@
   --color-accent-tint: var(--p-current-word);
   --color-placeholder-icon: var(--p-placeholder-icon);
   --color-badge: var(--p-badge);
-  --color-brand-tint: color-mix(in srgb, var(--color-brand) 12%, transparent); /* emoji tiles */
+  --color-brand-tint: color-mix(in srgb, var(--color-brand) 12%, transparent);
 
-  /* Startup screen: the page colour, matching the native splash (manifest background_color), so the start never flashes. */
   --color-splash-bg: var(--p-bg);
-  --color-splash-logo: var(--p-text); /* the dots */
+  --color-splash-logo: var(--p-text);
   --color-splash-text: var(--p-muted);
 
-  /* States. Always paired with a word or icon, never colour alone. */
   --color-error: var(--p-red-300);
   --color-connected: var(--p-green-300);
   --color-under: var(--p-green-300);
   --color-over: var(--p-amber-300);
   --color-ok: var(--p-green-300);
 
-  /* Editor */
   --color-selection: var(--p-selection);
   --color-selection-band: var(--p-selection-band);
   --color-on-selection: var(--p-white);
@@ -89,24 +86,24 @@
   --color-clip: var(--p-clip);
   --color-clip-line: var(--p-clip-line);
   --color-playhead: var(--p-text);
-  --color-waveform: var(--p-text);           /* the timeline's waveform, drawn on its canvas */
-  --color-piece-edge: var(--p-piece-edge);   /* the line where a clip is split into pieces */
-  --color-piece-selected: var(--p-text);     /* the outline round the piece selected on the timeline */
+  --color-waveform: var(--p-text);
+  --color-piece-edge: var(--p-piece-edge);
+  --color-piece-selected: var(--p-text);
   --caption-shadow: 0 1px 2px var(--p-black);
 
   --font-family: "Red Hat Text", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-weight: 400;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace; /* Terminal commands */
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --text-xs: 12px;     --leading-xs: 16px;
   --text-sm: 14px;     --leading-sm: 20px;
   --text-md: 16px;     --leading-md: 24px;
   --text-lg: 20px;     --leading-lg: 28px;
 
-  --border-width: 1px;  /* a whole pixel: a half pixel lands between screen pixels and draws unevenly */
+  --border-width: 1px;
   --radius: 4px;
   --radius-sm: 3px;
-  --menu-radius: 2px;  /* dropdowns, their menus and the transcript's pause chips */
+  --menu-radius: 2px;
 
   --focus-border: var(--color-accent);
   --focus-ring-color: var(--color-focus-tint);
@@ -116,15 +113,15 @@
   --motion-base: 260ms;
   --motion-fly: 440ms;
   --motion-stagger: 70ms;
-  --motion-loop: 1600ms; /* the Install hero's arrow, over and over */
-  --motion-reveal: 700ms; /* start-up: the loading screen fading away over the first screen */
+  --motion-loop: 1600ms;
+  --motion-reveal: 700ms;
   --motion-reduced: 120ms;
-  --motion-hover: 120ms; /* colour fade on hover, nothing moves */
+  --motion-hover: 120ms;
   --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 
-  --button-height: 28px;        /* Dettavo's buttons, icon buttons, dropdown buttons and Fit */
-  --button-height-export: 32px; /* the top bar's Export and the export dialog's buttons */
+  --button-height: 28px;
+  --button-height-export: 32px;
   --button-height-block: 42px;
   --button-pad-x: 12px;
   --input-height: 40px;
@@ -151,20 +148,19 @@
   --splash-dot-size: 8px;
   --splash-dot-cycle: 1500ms;
 
-  /* Editor */
   --menu-pad: 4px;
   --menu-offset: 4px;
   --menu-option-height: 32px;
-  --panel-radius: 10px;          /* the editor's floating panels: transcript, video, and toolbar + timeline */
-  --panel-gap: 8px;              /* the strip of canvas between and around the panels */
+  --panel-radius: 10px;
+  --panel-gap: 8px;
   --pane-header-height: 48px;
   --tab-underline: 2px;
   --transcript-measure: 680px;
   --paragraph-time-column: 52px;
   --timeline-height: 112px;
-  --timeline-film-height: 64px;  /* the filmstrip at the top of a block; the waveform takes the rest */
+  --timeline-film-height: 64px;
   --timeline-label-height: 18px;
-  --waveform-bar-width: 2px;     /* the waveform's bars, CapCut style: thin, with a gap between each */
+  --waveform-bar-width: 2px;
   --waveform-bar-gap: 1px;
   --playhead-handle-width: 12px;
   --playhead-handle-height: 14px;
@@ -176,20 +172,19 @@
   --ruler-label-offset: 3px;
   --separator-height: 20px;
   --stage-min-width: 240px;
-  --stage-height-reserve: 400px; /* the stage is as wide as 16:9 allows in the window height minus this */
+  --stage-height-reserve: 400px;
   --stage-icon-size: 64px;
   --stage-icon-stroke: 1;
-  --overlay-offset: 8px;        /* the timecode chip and the caption inside the stage */
+  --overlay-offset: 8px;
   --chip-pad-y: 2px;
-  --token-pad-y: 1px;           /* words and pause chips in the transcript */
-  --clip-marker-size: 8px;      /* the accent square before a clip's name in the transcript */
-  --cut-time-width: 124px;      /* the times column of the Cuts list */
+  --token-pad-y: 1px;
+  --clip-marker-size: 8px;
+  --cut-time-width: 124px;
   --ruler-height: 24px;
   --playhead-width: 2px;
   --progress-height: 4px;
   --status-dot-size: 8px;
 
-  /* Slider (the timeline's zoom line, CapCut style) */
   --slider-width: 120px;
   --slider-track-height: 2px;
   --slider-thumb-size: 12px;
@@ -201,7 +196,6 @@
   --clip-progress-height: 3px;
   --clip-delete-offset: 4px;
 
-  /* Home */
   --home-width: 960px;
   --home-pad-y: 24px;
   --home-section-gap: 32px;
@@ -214,10 +208,10 @@
 
   --flow-screen-width: 500px;
   --flow-bar-height: 56px;
-  --flow-section-gap: 24px;    /* between the body's parts, above the footer, and inside the card */
-  --flow-back-offset: 4px;     /* the back button moves left by this, so its icon lines up with the card */
-  --flow-list-delay: 200ms;    /* a list's first card rises this long after the screen */
-  --rise: 10px;                /* how far a screen or card rises as it appears */
+  --flow-section-gap: 24px;
+  --flow-back-offset: 4px;
+  --flow-list-delay: 200ms;
+  --rise: 10px;
   --emoji-tile-size: 40px;
   --emoji-tile-emoji: 20px;
   --hero-size: 72px;
@@ -233,7 +227,6 @@
   --field-label-gap: 6px;
   --logo-mark-size: 28px;
 
-  /* Onboarding demo: two filler words are selected and cut, the cut card drops in, Export is pressed. */
   --demo-line-pad-y: 10px;
   --demo-cut-duration: 900ms;
   --demo-first-cut-delay: 700ms;
@@ -245,7 +238,6 @@
   --nudge-distance: 5px;
 }
 
-/* Reduced motion: hover changes colour at once. */
 @media (prefers-reduced-motion: reduce) {
   :root { --motion-hover: 0ms; }
 }

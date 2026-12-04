@@ -1,3 +1,4 @@
+// One clip in the Clips tray, with its thumbnail, status and actions.
 import { useState } from 'react';
 import { Play, Trash2 } from 'lucide-react';
 import Bar from '@shared/components/ui/Bar.jsx';

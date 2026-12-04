@@ -1,3 +1,4 @@
+// Draws the timeline canvas: clip stretches, filmstrip and waveform.
 import { waveformRange } from '@core/edit/silences.js';
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
@@ -40,7 +41,6 @@ const cssNumber = (styles, name) => {
   return Number.isFinite(value) ? value : 0;
 };
 
-// Draws every stretch that is in view. view: from useTimelineView (startMs, spanMs). media: from useTimelineMedia.
 export function drawTimeline(canvas, view, stretches, media, gain = 1) {
   const context = canvas.getContext('2d');
   if (!context) return;
@@ -87,7 +87,6 @@ export function drawTimeline(canvas, view, stretches, media, gain = 1) {
   });
 }
 
-// Tiles start at the stretch's left edge, each showing the frame at its middle.
 function drawFilmstrip(context, clip, stretch, x0, x1, width, filmHeight, pxPerMs) {
   const { filmstrip, image } = clip;
   const tileWidth = (filmstrip.tileWidth * filmHeight) / filmstrip.tileHeight;
@@ -117,7 +116,7 @@ function drawWaveform(context, clip, stretch, x0, x1, width, top, bottom, pxPerM
     let peak = 0;
     for (let frame = firstFrame; frame < lastFrame; frame += 1) if (levels[frame] > peak) peak = levels[frame];
     if (peak <= base) continue;
-    const barHeight = Math.max(1, Math.min(1, (peak - base) / (loudest - base)) * room);
+    const barHeight = Math.max(1, Math.min(1, ((peak - base) / (loudest - base)) * gain) * room);
     context.fillRect(x, bottom - barHeight, Math.max(1, bar.width), barHeight);
   }
 }

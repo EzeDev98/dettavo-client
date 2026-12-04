@@ -1,3 +1,4 @@
+// The words and demo data of the onboarding and install screens.
 export const ONBOARDING_COPY = {
   title: 'Edit a recording by editing its words.',
   description: 'Delete a word and it’s cut from the video.',
@@ -27,7 +28,6 @@ export const ONBOARDING_FEATURES = [
   },
 ];
 
-// The Onboarding demo: "um," and "uh," are selected and cut, then the cut card drops in.
 export const DEMO = {
   before: 'Hi everyone, ',
   firstCut: 'um,',
@@ -50,14 +50,12 @@ export const INSTALL_COPY = {
   button: 'Install Dettavo',
 };
 
-// Chrome on the Mac, the browser Dettavo installs from.
 export const MANUAL_STEPS = [
   { emoji: '🖥️', text: 'Look for the install icon at the right end of Chrome’s address bar, or open Chrome’s menu (the three dots).' },
   { emoji: '⬇️', text: 'Choose Install Dettavo. In newer versions of Chrome it is under Cast, save and share.' },
   { emoji: '✅', text: 'Click Install, then open Dettavo from your Dock or Launchpad.' },
 ];
 
-// The hand-off, shown in the browser tab once Dettavo is installed. The tab's job is done: the installed app takes over.
 export const HANDOFF_COPY = {
   installingTitle: 'Installing Dettavo…',
   doneTitle: 'You’re all set!',
@@ -70,5 +68,4 @@ export const HANDOFF_COPY = {
   closeNote: 'You can now close this browser tab.',
 };
 
-// The Install hero: the arrow flies into this.
 export const LAPTOP_EMOJI = '💻';

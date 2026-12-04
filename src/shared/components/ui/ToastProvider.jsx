@@ -1,3 +1,4 @@
+// Shows toasts and provides the function that raises them.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import Toast from './Toast.jsx';

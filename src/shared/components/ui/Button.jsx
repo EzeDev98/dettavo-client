@@ -1,3 +1,4 @@
+// The button, with variants, sizes and busy states.
 import './Button.css';
 import Spinner from './Spinner.jsx';
 import { cx } from '@shared/utils/classNames.js';

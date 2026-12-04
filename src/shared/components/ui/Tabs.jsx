@@ -1,3 +1,4 @@
+// A row of tabs with keyboard navigation.
 import { useRef } from 'react';
 import './Tabs.css';
 import { cx } from '@shared/utils/classNames.js';

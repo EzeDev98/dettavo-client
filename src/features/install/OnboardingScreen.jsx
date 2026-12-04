@@ -1,3 +1,4 @@
+// First screen: a short animated demo and what the app does.
 import { Navigate, useNavigate } from 'react-router';
 import { ArrowRight, Scissors } from 'lucide-react';
 import { isPWAInstalled, isRunningAsApp } from '@core/pwa/isPWAInstalled.js';
@@ -18,8 +19,6 @@ function Logo() {
   );
 }
 
-// Two filler words are selected and cut, the cut card drops in, and Export is pressed. Decorative: the title and the
-// cards below say what Dettavo does.
 function Demo() {
   return (
     <div className="onboarding__demo" aria-hidden="true">

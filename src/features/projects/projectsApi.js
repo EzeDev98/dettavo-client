@@ -1,4 +1,4 @@
-// Projects on the server (GET, POST, PATCH, DELETE /projects) and adding clips to one.
+// Queries and mutations for projects and for adding clips.
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { httpClient } from '@core/http/httpClient.js';
 import { endpoints } from '@core/http/endpoints.js';
@@ -9,7 +9,6 @@ export const createProject = (name) => httpClient.post(endpoints.projects, { nam
 export const addClip = (projectId, file) =>
   httpClient.post(endpoints.projectClips(projectId), { fileName: file.name, sizeBytes: file.size });
 
-// Home page cards, newest first (the server sorts them).
 export function useProjects() {
   return useQuery({
     queryKey: queryKeys.projects.list(),
@@ -17,7 +16,6 @@ export function useProjects() {
   });
 }
 
-// options: extra useQuery options, such as refetchInterval.
 export function useProject(projectId, options = {}) {
   return useQuery({
     queryKey: queryKeys.projects.detail(projectId),
@@ -27,7 +25,6 @@ export function useProject(projectId, options = {}) {
   });
 }
 
-// The new name shows at once and is put back if the server refuses it.
 export function useRenameProject() {
   const queryClient = useQueryClient();
   const listKey = queryKeys.projects.list();

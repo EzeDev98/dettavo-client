@@ -1,4 +1,4 @@
-// Every server path, relative to VITE_API_BASE_URL (which already ends in /api/v1). Screens never write a path.
+// Every server path, defined once.
 const encode = (value) => encodeURIComponent(value);
 
 export const endpoints = Object.freeze({

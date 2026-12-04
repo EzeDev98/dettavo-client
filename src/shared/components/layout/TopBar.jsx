@@ -1,3 +1,4 @@
+// The top bar with its brand and spacer parts.
 import { Scissors } from 'lucide-react';
 import './TopBar.css';
 

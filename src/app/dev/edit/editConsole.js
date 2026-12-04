@@ -1,3 +1,4 @@
+// Development console helpers that compare the edit plan made in the browser with the one made by the server.
 import { apiUrl } from '@core/http/apiUrl.js';
 import { endpoints } from '@core/http/endpoints.js';
 import { buildTokens, timelineSpans } from '@core/edit/tokens.js';
@@ -15,7 +16,6 @@ const loadProject = (projectId) => request(endpoints.project(projectId));
 
 const withChanges = (edits, changes = {}) => ({ ...edits, ...changes });
 
-// A clip's audio levels, or null when it has none yet.
 async function loadLevels(projectId, clipId) {
   const response = await fetch(apiUrl(endpoints.clipLevels(projectId, clipId)));
   return response.ok ? new Uint8Array(await response.arrayBuffer()) : null;
@@ -29,7 +29,6 @@ async function browserPlan(project, edits) {
   return editPlan(tokens, edits.timeline, project.clips, edits.removed, edits.trims, edits.padMs, edits.rangeCuts ?? [], levelsByClip);
 }
 
-// The same JSON whatever order the keys came in.
 function stable(value) {
   if (Array.isArray(value)) return value.map(stable);
   if (value && typeof value === 'object') {

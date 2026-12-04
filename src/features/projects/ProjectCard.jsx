@@ -1,3 +1,4 @@
+// One project on Home, with rename and delete.
 import { useRef, useState } from 'react';
 import { Pencil, Play, Trash2 } from 'lucide-react';
 import IconButton from '@shared/components/ui/IconButton.jsx';
@@ -8,11 +9,9 @@ import { formatClipCount, formatDuration, formatUpdated } from '@shared/utils/fo
 export default function ProjectCard({ project, onOpen, onRename, onDelete }) {
   const [renaming, setRenaming] = useState(false);
   const [thumbnailFailed, setThumbnailFailed] = useState(false);
-  // Enter or Escape removes the field, and some browsers then send it a blur too; only the first one counts.
   const finished = useRef(false);
 
   const thumbnail = project.thumbnailClipId && !thumbnailFailed
-    // The version in the query makes a changed thumbnail load again; the server answers repeats with 304.
     ? `${apiUrl(endpoints.clipThumbnail(project.id, project.thumbnailClipId))}?v=${encodeURIComponent(project.updatedAt)}`
     : null;
 

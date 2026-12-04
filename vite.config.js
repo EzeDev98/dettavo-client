@@ -1,3 +1,4 @@
+// Vite configuration: React, path aliases, the dev and preview port, and the build plugins.
 import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 import { fileURLToPath, URL } from 'node:url';
@@ -6,10 +7,8 @@ import { dettavoServiceWorker, makeBuildId } from './vite-plugins/dettavoService
 
 const src = (path) => fileURLToPath(new URL(`./src/${path}`, import.meta.url));
 
-// One id per build: stamped into sw.js, version.json and the app bundle, so the app can tell when a newer build exists.
 const BUILD_ID = makeBuildId(process.cwd());
 
-// Keep these aliases in sync with jsconfig.json.
 export default defineConfig(({ mode }) => {
   const { VITE_API_BASE_URL } = loadEnv(mode, process.cwd(), 'VITE_');
 

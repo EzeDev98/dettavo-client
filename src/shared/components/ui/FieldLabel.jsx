@@ -1,3 +1,4 @@
+// A label for a form field.
 import './FieldLabel.css';
 
 export default function FieldLabel({ htmlFor, children }) {

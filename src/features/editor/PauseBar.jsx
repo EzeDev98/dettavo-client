@@ -1,3 +1,4 @@
+// Finds silences longer than a chosen length and cuts them down in one step.
 import { useMemo } from 'react';
 import { useParams } from 'react-router';
 import Button from '@shared/components/ui/Button.jsx';

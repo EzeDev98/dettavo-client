@@ -1,3 +1,4 @@
+// Saves the edits shortly after each change, retrying on failure.
 import { useEffect, useRef } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { useToast } from '@shared/components/ui/toastContext.js';
@@ -45,7 +46,6 @@ export default function useAutosave(projectId) {
             toast.show('This project changed in another window', { tone: 'error' });
             return;
           } catch {
-            // Fall through: retry like any other failure.
           }
         }
         failures.current += 1;
@@ -63,7 +63,6 @@ export default function useAutosave(projectId) {
     return () => clearTimeout(timer);
   }, [waiting, state.changeCount, state.saveState, dispatch, projectId, queryClient, toast]);
 
-  // Closing the tab, or leaving the editor, while edits are waiting.
   useEffect(() => {
     const flush = () => {
       const current = latest.current;

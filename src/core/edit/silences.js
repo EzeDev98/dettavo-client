@@ -1,14 +1,11 @@
+// Finds quiet stretches in a clip's audio levels and builds silence cuts from them.
 const STEPS_PER_DB = 255 / 60;
-// The quiet threshold sits this share of the way from the noise floor (10th percentile) to speech (90th percentile),
-// and at least MIN_MARGIN_DB above the floor, so a quiet room is never taken for speech.
 const FLOOR_PERCENTILE = 0.1;
 const SPEECH_PERCENTILE = 0.9;
 const QUIET_SHARE = 0.3;
 const MIN_MARGIN_DB = 6;
-// A sound shorter than this inside a silence (a click, a breath) does not end it.
 const MIN_SOUND_MS = 60;
 
-// The level at a percentile (0 to 1), from a histogram of the 256 possible levels.
 function percentile(levels, fraction) {
   const counts = new Uint32Array(256);
   levels.forEach((level) => {
@@ -23,13 +20,9 @@ function percentile(levels, fraction) {
   return 255;
 }
 
-// Thresholds already worked out, per levels array: the timeline asks on every redraw.
 const thresholds = new WeakMap();
 const waveRanges = new WeakMap();
 
-// The waveform's range: base sits just above the noise floor, so every sound louder than the room gets a bar (soft
-// words and word endings too) while true silence stays flat; top is the clip's loudest frame, so its loudest moment
-// fills the height whatever the recording's volume. Drawing only, not silence finding: that keeps quietThreshold.
 const WAVE_MARGIN_DB = 3;
 export function waveformRange(levels) {
   if (!waveRanges.has(levels)) {
@@ -40,7 +33,6 @@ export function waveformRange(levels) {
   return waveRanges.get(levels);
 }
 
-// The level below which a frame counts as quiet. The waveform draws nothing below it, and silences are found under it.
 export function quietThreshold(levels) {
   if (!thresholds.has(levels)) {
     const floor = percentile(levels, FLOOR_PERCENTILE);
@@ -50,7 +42,6 @@ export function quietThreshold(levels) {
   return thresholds.get(levels);
 }
 
-// Every quiet stretch of one clip, in clip time: [{ startMs, endMs }]. levels spread evenly over durationMs.
 export function quietStretches(levels, durationMs) {
   if (!levels?.length || !durationMs) return [];
   const frameMs = durationMs / levels.length;
@@ -98,7 +89,6 @@ export function silenceCuts(spans, media, longerThanMs, keepMs) {
   return { cuts: kept, silentMs, count: kept.length, ready };
 }
 
-// Whether the SILENCE range cuts are exactly these cuts, so applying them again would change nothing.
 export function silencesApplied(rangeCuts, cuts) {
   const applied = rangeCuts.filter((rangeCut) => rangeCut.kind === 'SILENCE');
   if (applied.length !== cuts.length) return false;
@@ -106,8 +96,6 @@ export function silencesApplied(rangeCuts, cuts) {
   return cuts.every((cut) => keys.has(`${cut.clipId}:${cut.startMs}:${cut.endMs}`));
 }
 
-// Sound frames worked out per levels array: prefix[i] is how many frames before frame i are sound, counting only runs
-// of at least MIN_SOUND_MS at or over the quiet threshold, so a click is not sound.
 const soundPrefixes = new WeakMap();
 function soundPrefix(levels, frameMs) {
   if (!soundPrefixes.has(levels)) {
@@ -130,7 +118,6 @@ function soundPrefix(levels, frameMs) {
   return soundPrefixes.get(levels);
 }
 
-// How many milliseconds of sound a clip has between startMs and endMs (clip time). levels spread evenly over durationMs.
 export function soundMs(levels, durationMs, startMs, endMs) {
   if (!levels?.length || !durationMs || endMs <= startMs) return 0;
   const frameMs = durationMs / levels.length;

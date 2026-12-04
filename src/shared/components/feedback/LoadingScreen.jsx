@@ -1,3 +1,4 @@
+// The loading screen with the logo, tagline and pulsing dots.
 import { useState } from 'react';
 import { cx } from '@shared/utils/classNames.js';
 import { DOT_CYCLE_MS, LOADING_COPY } from './loadingContent.js';
@@ -5,8 +6,6 @@ import './LoadingScreen.css';
 
 
 export default function LoadingScreen({ ref, leaving = false, page = false }) {
-  // Where the dots are in their cycle, on the same clock index.html uses for its static copy (see its inline script),
-  // so the dots carry on in step when this copy replaces that one. Worked out once, so a later render never makes them jump.
   const [phase] = useState(() => `${-(performance.now() % DOT_CYCLE_MS)}ms`);
   return (
     <div

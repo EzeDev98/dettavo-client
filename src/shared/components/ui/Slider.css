@@ -57,7 +57,6 @@
 .ui-slider:not(:disabled):hover::-moz-range-thumb,
 .ui-slider:not(:disabled):active::-moz-range-thumb { transform: scale(var(--slider-thumb-hover-scale)); }
 
-/* Keyboard focus rings the handle, not the whole line. */
 .ui-slider:focus-visible { box-shadow: none; }
 .ui-slider:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 var(--focus-ring-size) var(--focus-ring-color); }
 .ui-slider:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 var(--focus-ring-size) var(--focus-ring-color); }

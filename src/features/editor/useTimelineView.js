@@ -1,10 +1,11 @@
+// The zoom and scroll position of the timeline.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 export const MAX_PIXELS_PER_SECOND = 300;
 
 export default function useTimelineView(timelineMs) {
   const [width, setWidth] = useState(0);
-  const [zoom, setZoom] = useState({ pixelsPerSecond: 0, startMs: 0 }); // 0 means Fit
+  const [zoom, setZoom] = useState({ pixelsPerSecond: 0, startMs: 0 });
   const observer = useRef(null);
   const element = useRef(null);
 
@@ -31,7 +32,6 @@ export default function useTimelineView(timelineMs) {
   const spanMs = ((width || 1) / pixelsPerSecond) * 1000;
   const startMs = zoom.pixelsPerSecond ? clampStart(zoom.startMs, pixelsPerSecond) : 0;
 
-  // nextPps around atMs, which stays at fraction (0 to 1) of the width. At or below Fit the view is Fit again.
   const zoomTo = useCallback((nextPps, atMs, fraction) => {
     const limited = Math.min(MAX_PIXELS_PER_SECOND, Math.max(fitPps, nextPps));
     if (limited <= fitPps * 1.0001) {
@@ -48,7 +48,6 @@ export default function useTimelineView(timelineMs) {
       : current));
   }, [clampStart]);
 
-  // Brings a moment into view when zoomed: 'page' puts it 10 % from the left (playback), 'centre' in the middle.
   const reveal = useCallback((atMs, placement) => {
     setZoom((current) => {
       if (!current.pixelsPerSecond) return current;

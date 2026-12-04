@@ -1,3 +1,4 @@
+// Install screen: opens the browser install prompt or shows manual steps.
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { Navigate, useNavigate } from 'react-router';
 import { clearInstallPrompt, getInstallState, subscribeInstall } from '@core/pwa/installPrompt.js';
@@ -11,7 +12,6 @@ import { INSTALL_COPY, MANUAL_STEPS } from './installContent.js';
 import InstallHandoff from './InstallHandoff.jsx';
 import LaptopFeed from './LaptopFeed.jsx';
 
-// How long to wait for Chrome's install prompt before showing the manual steps.
 const PROMPT_WAIT_MS = 10000;
 
 export default function InstallScreen() {
@@ -29,7 +29,6 @@ export default function InstallScreen() {
     return () => clearTimeout(timer);
   }, [prompt]);
 
-  // Catches an install finished through Chrome's own menu while this page is open, which fires no appinstalled event.
   useEffect(() => {
     const query = window.matchMedia('(display-mode: standalone)');
     const onChange = (event) => {
@@ -58,7 +57,7 @@ export default function InstallScreen() {
     } catch {
       setCancelled(true);
     } finally {
-      clearInstallPrompt(); // the browser allows one use of the prompt
+      clearInstallPrompt();
       setInstalling(false);
     }
   };

@@ -1,3 +1,4 @@
+// JSON HTTP client that turns failed requests into ApiError.
 import { env } from '@core/config/env.js';
 
 const FALLBACK_MESSAGES = {
@@ -17,7 +18,6 @@ function fallbackMessage(status) {
 const text = (value) => (typeof value === 'string' && value.trim() ? value : null);
 const plainObject = (value) => (value && typeof value === 'object' && !Array.isArray(value) ? value : null);
 
-// status 0 means the request never reached the server (it is not running).
 export class ApiError extends Error {
   constructor({ status, message, code = null, fieldErrors = null, body = null, cause }) {
     super(message, cause ? { cause } : undefined);
@@ -54,7 +54,6 @@ async function readBody(response) {
   }
 }
 
-// The server's errors are ProblemDetail (RFC 9457): { status, title, detail, instance, code, ...extras }.
 function toApiError(status, body) {
   const data = plainObject(body) ?? {};
   return new ApiError({
@@ -66,7 +65,6 @@ function toApiError(status, body) {
   });
 }
 
-// options: { params, headers, signal }. Resolves with the parsed body (null for 204).
 async function request(method, path, { body, params, headers, signal } = {}) {
   const requestHeaders = { Accept: 'application/json', ...headers };
   const payload = body === undefined ? undefined : JSON.stringify(body);

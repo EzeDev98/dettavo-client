@@ -24,7 +24,6 @@
   color: var(--color-accent);
 }
 
-/* The tab has no box to ring, so keyboard focus shows on the label colour and underline instead. */
 .ui-tabs__tab:focus-visible {
   box-shadow: none;
   color: var(--color-text);

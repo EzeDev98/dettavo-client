@@ -41,7 +41,6 @@
   color: var(--color-text-muted);
 }
 
-/* Selecting is Dettavo's own (the accent), never the browser's text selection: nothing in the transcript can turn blue. */
 .transcript-view {
   flex: 1;
   min-height: 0;
@@ -126,7 +125,6 @@
   .transcript-token:hover { background: var(--color-hover); }
 }
 
-/* A pause of 0.3 s or more: a chip with its length. */
 .transcript-token--pause {
   margin: 0 var(--badge-pad-x) 0 0;
   padding: var(--token-pad-y) var(--badge-pad-x);
@@ -138,9 +136,6 @@
 }
 
 .transcript-token--hidden { display: none; }
-
-/* Pause chips: over the pause bar's threshold and untouched is amber; trimmed is green and shows what it keeps.
-   A selection still shows on them. Cut tokens are not in the transcript at all (they are under Cuts). */
 
 .transcript-token--long,
 .transcript-token--long:hover {
@@ -156,7 +151,6 @@
   color: var(--color-pause-trimmed);
 }
 
-/* Speech whisper wrote no word for: a dashed chip in the text colour, so it reads as something said, not a pause. */
 .transcript-token--speech,
 .transcript-token--speech:hover {
   border-style: dashed;

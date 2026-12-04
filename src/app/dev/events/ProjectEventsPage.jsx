@@ -1,3 +1,4 @@
+// Development page that lists a project's live job events.
 import { useParams } from 'react-router';
 import '@app/dev/gallery/gallery.css';
 import { Section } from '@app/dev/gallery/Section.jsx';

@@ -4,5 +4,4 @@
   overflow: clip;
 }
 
-/* A heading that takes focus when a screen arrives is not a control: no focus ring on it. */
 .route-stage h1:focus-visible { box-shadow: none; }

@@ -1,3 +1,4 @@
+// The toolbar, zoom control and timeline under the editor.
 import { useMemo, useState } from 'react';
 import { ArrowLeftToLine, ArrowRightToLine, Plus, Redo2, Scissors, Trash2, Undo2, ZoomIn, ZoomOut } from 'lucide-react';
 import Button from '@shared/components/ui/Button.jsx';
@@ -18,8 +19,6 @@ import './lower-panel.css';
 const WAVE_OPTIONS = WAVE_GAINS.map((gain) => ({ value: gain, label: `${gain}×` }));
 const PADDING = [0, 20, 30, 50, 80].map((ms) => ({ value: ms, label: `${ms} ms` }));
 
-// The zoom line's steps. It runs on a log scale from Fit to MAX_PIXELS_PER_SECOND, so each part of it zooms by the
-// same amount.
 const ZOOM_STEPS = 1000;
 const zoomToStep = (pixelsPerSecond, fitPps) => (fitPps >= MAX_PIXELS_PER_SECOND ? 0
   : Math.round((Math.log(pixelsPerSecond / fitPps) / Math.log(MAX_PIXELS_PER_SECOND / fitPps)) * ZOOM_STEPS));
@@ -41,7 +40,6 @@ export default function LowerPanel({ projectId, onAdd }) {
 
   const zoomStep = zoomToStep(view.pixelsPerSecond, view.fitPixelsPerSecond);
 
-  // type: 'split', 'deleteLeft' or 'deleteRight', at the playhead in the clip under it.
   const atPlayhead = (type) => {
     const at = timelineToClip(spans, player.engine.timeMs);
     if (at) dispatch({ type, clipId: at.clipId, atMs: at.clipMs });

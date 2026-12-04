@@ -1,3 +1,4 @@
+// ESLint rules for the app and its build tooling.
 import js from '@eslint/js';
 import globals from 'globals';
 import react from 'eslint-plugin-react';
@@ -19,11 +20,11 @@ export default [
     plugins: { 'react-hooks': reactHooks },
     settings: { react: { version: 'detect' } },
     rules: {
+      'no-empty': ['error', { allowEmptyCatch: true }],
       'react/prop-types': 'off',
       'react-hooks/rules-of-hooks': 'error',
       'react-hooks/exhaustive-deps': 'warn',
     },
   },
-  // Build tooling runs in Node, not the browser.
   { files: ['vite.config.js', 'vite-plugins/**'], languageOptions: { globals: globals.node } },
 ];

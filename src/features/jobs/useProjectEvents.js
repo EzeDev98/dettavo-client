@@ -1,14 +1,12 @@
+// Follows a project's job events and reconnects when the stream drops.
 import { useEffect, useMemo, useState } from 'react';
 import { endpoints } from '@core/http/endpoints.js';
 import { openEventStream } from '@core/http/eventStream.js';
 
 const JOB_EVENT = 'job';
 
-// EventSource retries a dropped connection by itself, but gives up after a refused one (such as 401 or 404).
-// The hook then opens a new stream after this delay, the same 3 s as the status bar's poll.
 const RECONNECT_DELAY = 3_000;
 
-// Returns { jobs, connected }. jobs holds the latest state of each job, oldest first.
 export function useProjectEvents(projectId) {
   const [jobsById, setJobsById] = useState(() => new Map());
   const [connected, setConnected] = useState(false);

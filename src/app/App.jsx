@@ -1,3 +1,4 @@
+// Root component: startup gate, toasts, router and the update prompt.
 import { BrowserRouter } from 'react-router';
 import ToastProvider from '@shared/components/ui/ToastProvider.jsx';
 import StartupGate from '@app/startup/StartupGate.jsx';

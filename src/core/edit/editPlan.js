@@ -1,17 +1,12 @@
+// Turns the edits into cuts and keep segments, the same way the server does.
 import { timelineSpans } from './tokens.js';
 
 export const MIN_KEEP_SEGMENT_MS = 20;
-// dettavo-server's EditPlanner uses the same two numbers: its plan and this one must stay identical.
-// How far the edge of a removed word's cut may move to reach a quieter spot.
 const SNAP_REACH_MS = 40;
-// A spot counts as quiet when it is within this of the quietest one in reach: 3 dB in levels steps.
 const SNAP_MARGIN = 13;
 
-// The middle of a pause: the furthest a cut's padding may reach into a kept pause, so it never touches a kept word.
 const midpoint = (token) => token.startMs + Math.floor((token.endMs - token.startMs) / 2);
 
-// Where a cut's edge goes: targetMs when the sound there is already quiet, otherwise the middle of the nearest quiet
-// frame between fromMs and toMs. The range never reaches into a kept word. levels spread evenly over the clip.
 function quietSpot(levels, durationMs, targetMs, fromMs, toMs) {
   if (!levels?.length || durationMs <= 0) return targetMs;
   const frameMs = durationMs / levels.length;
@@ -45,7 +40,6 @@ function planClipCuts(tokens, removed, trims, padMs, durationMs, levels) {
     if (!run) return;
     let { startMs, endMs } = run;
     if (run.hasWord) {
-      // An edge may move into the removed words by a quarter of them at most, so the two edges can never meet.
       const inward = Math.floor((run.endMs - run.startMs) / 4);
       if (run.before && run.firstIsWord) {
         const target = Math.max(midpoint(run.before), run.startMs - padMs);
@@ -81,7 +75,6 @@ function planClipCuts(tokens, removed, trims, padMs, durationMs, levels) {
     closeRun();
     const keepMs = token.kind === 'pause' ? trims.get(token.id) : undefined;
     if (keepMs !== undefined && token.endMs - token.startMs > keepMs) {
-      // keepMs is split between the two sides; an odd millisecond stays after the cut.
       const before = Math.floor(keepMs / 2);
       cuts.push({ startMs: token.startMs + before, endMs: token.endMs - (keepMs - before), kind: 'TRIM', tokenIds: [token.id], rangeCutIds: [] });
     }
@@ -131,7 +124,6 @@ function absorbTinyKeeps(cuts, durationMs) {
   return merged;
 }
 
-// levelsByClip: Map of clip id to its audio levels (Uint8Array). A clip without levels keeps its cuts where the padding puts them.
 export function editPlan(tokens, timeline, clips, removed, trims, padMs, rangeCuts = [], levelsByClip = new Map()) {
   const removedIds = removed instanceof Set ? removed : new Set(removed);
   const trimsById = trims instanceof Map ? trims : new Map(trims.map((trim) => [trim.pauseId, trim.keepMs]));

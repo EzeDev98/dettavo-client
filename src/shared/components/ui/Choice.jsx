@@ -1,8 +1,8 @@
+// The shared row behind Checkbox and Radio.
 import { Check } from 'lucide-react';
 import './Choice.css';
 import { cx } from '@shared/utils/classNames.js';
 
-// Internal. Use Checkbox or Radio. The whole row is the label, so the tap target is the row.
 export default function Choice({ type, label, hint, disabled = false, inputRef, className, ...inputProps }) {
   return (
     <label className={cx('ui-choice', `ui-choice--${type}`, disabled && 'ui-choice--disabled', className)}>

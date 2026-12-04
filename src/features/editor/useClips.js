@@ -1,3 +1,4 @@
+// Combines the project's clips with their uploads and jobs for the Clips tray.
 import { useEffect, useMemo } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { queryKeys } from '@core/data/queryKeys.js';
@@ -27,7 +28,6 @@ export default function useClips(projectId) {
     if (!project.data) return [];
     const timeline = new Set(project.data.edits?.timeline ?? []);
 
-    // jobs is oldest first, so the last one seen for a clip is its latest.
     const activeJobs = new Map();
     const lastJobs = new Map();
     jobs.forEach((job) => {
@@ -36,7 +36,6 @@ export default function useClips(projectId) {
       if (isActiveJob(job)) activeJobs.set(job.clipId, job);
     });
 
-    // Uploads run one at a time in the order added; a waiting one counts those before it.
     const uploadsAhead = new Map();
     Object.values(uploads)
       .filter((upload) => UPLOAD_IN_QUEUE.has(upload.status))

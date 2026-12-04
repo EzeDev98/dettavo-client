@@ -1,3 +1,4 @@
+// A range slider.
 import './Slider.css';
 
 export default function Slider({ label, min = 0, max = 100, step = 1, value, disabled = false, onChange }) {

@@ -121,7 +121,6 @@
 
 .ui-overlay--drawer .ui-overlay__foot { padding: var(--card-pad) var(--gutter); }
 
-/* Reduced motion: no movement, just a short fade. */
 @media (prefers-reduced-motion: reduce) {
   .ui-overlay__scrim,
   .ui-overlay__panel { transition-duration: var(--motion-reduced); }

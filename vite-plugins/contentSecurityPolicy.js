@@ -1,3 +1,4 @@
+// Vite plugin that adds a Content-Security-Policy meta tag to the built index.html.
 export function contentSecurityPolicy(apiBaseUrl) {
   const server = new URL(apiBaseUrl).origin;
   const policy = [

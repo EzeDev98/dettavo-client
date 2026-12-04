@@ -1,9 +1,9 @@
+// A button that opens a menu of options.
 import { useEffect, useId, useRef, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import './Dropdown.css';
 import { cx } from '@shared/utils/classNames.js';
 
-// Only one menu is open at a time: opening one closes the one before.
 let closeOpenMenu = null;
 
 export default function Dropdown({ options, value, onChange, label, placement = 'down', disabled = false, className }) {
@@ -43,7 +43,6 @@ export default function Dropdown({ options, value, onChange, label, placement = 
       document.removeEventListener('pointerdown', onPointerDown);
       if (closeOpenMenu === closeThis) closeOpenMenu = null;
     };
-    // selectedIndex only matters at the moment the menu opens.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
@@ -53,7 +52,6 @@ export default function Dropdown({ options, value, onChange, label, placement = 
   };
 
   const onButtonKeyDown = (event) => {
-    // Enter and Space open it through the button's own click.
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
       event.preventDefault();
       setOpen(true);

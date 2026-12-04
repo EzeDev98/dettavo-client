@@ -1,5 +1,4 @@
-// Source: assets/icon-source.png, the logo exactly as supplied. It is only read and scaled, never changed.
-// The output goes to public/icons/ and is committed.
+// Scales the logo in assets/icon-source.png into the app icons in public/icons.
 import { existsSync } from 'node:fs';
 import { mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
@@ -9,8 +8,6 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const outputDirectory = `${root}public/icons/`;
 const source = `${root}assets/icon-source.png`;
 
-// The app background, the same as the manifest's background_color and theme_color. The maskable and Apple icons
-// must be opaque, so the logo is placed on it; the others keep the logo's own transparent surround.
 const BACKGROUND = '#1e1e1e';
 const TRANSPARENT = { r: 0, g: 0, b: 0, alpha: 0 };
 
@@ -27,7 +24,6 @@ if (!existsSync(source)) throw new Error('Missing assets/icon-source.png. Add th
 await mkdir(outputDirectory, { recursive: true });
 
 for (const { file, size, opaque } of targets) {
-  // contain: the whole logo, scaled to fit the square, never cropped or stretched.
   let image = sharp(source).resize(size, size, { fit: 'contain', background: TRANSPARENT });
   if (opaque) image = image.flatten({ background: BACKGROUND });
   await image.png().toFile(`${outputDirectory}${file}`);

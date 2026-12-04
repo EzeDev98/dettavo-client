@@ -1,3 +1,4 @@
+// Creates a project from files, or adds files to one, and starts their uploads.
 import { ApiError } from '@core/http/httpClient.js';
 import { enqueueUploads } from '@core/upload/uploadManager.js';
 import { formatGigabytes, withoutExtension } from '@shared/utils/formatting.js';
@@ -28,7 +29,6 @@ export async function addFilesToProject(projectId, files) {
   return { added: added.length, error };
 }
 
-// Returns { project, added, error }. project is null if nothing could be created.
 export async function createProjectFromFiles(files) {
   const project = await createProject(withoutExtension(files[0].name));
   const { added, error } = await addFilesToProject(project.id, files);

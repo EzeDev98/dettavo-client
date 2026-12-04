@@ -5,6 +5,4 @@
   background: var(--color-canvas);
 }
 
-/* The window never grows with its screen: a long screen scrolls in here, and the editor fills it exactly so the
-   Clips tray stays at the foot of the transcript pane. */
 .ui-app-frame__main { min-height: 0; overflow: auto; }

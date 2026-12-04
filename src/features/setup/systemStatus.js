@@ -1,5 +1,4 @@
-// The server's status (GET /system/status). It answers two questions at once: is the server running, and are the
-// tools ready.
+// Queries the local service's status and tool readiness.
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { httpClient } from '@core/http/httpClient.js';
 import { endpoints } from '@core/http/endpoints.js';
@@ -10,7 +9,6 @@ const STATUS_POLL_INTERVAL = 3_000;
 export const fetchSystemStatus = ({ refresh = false } = {}) =>
   httpClient.get(endpoints.systemStatus, { params: refresh ? { refresh: true } : undefined });
 
-// Shared by the app shell and the status bar: one request every 3 s, however many places read it.
 export function useSystemStatus() {
   return useQuery({
     queryKey: queryKeys.system.status(),
@@ -21,7 +19,6 @@ export function useSystemStatus() {
   });
 }
 
-// "Check again" on the setup screen: the server looks for the tools again.
 export function useRefreshSystemStatus() {
   const queryClient = useQueryClient();
   return useMutation({
@@ -30,7 +27,6 @@ export function useRefreshSystemStatus() {
   });
 }
 
-// "~/Dettavo/models/ggml-small.en.bin" -> "small.en", as the status bar shows it.
 export function modelName(modelPath) {
   if (!modelPath) return null;
   const file = modelPath.split('/').pop();

@@ -1,4 +1,3 @@
-/* --flow-inset is the colour of things set into a first-run card (FlowScreen.css); elsewhere they sit on the surface. */
 .ui-info-banner {
   display: flex;
   align-items: flex-start;

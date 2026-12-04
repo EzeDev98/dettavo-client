@@ -1,9 +1,9 @@
+// Footer that shows the connection to the local service and the speech model.
 import { env } from '@core/config/env.js';
 import { cx } from '@shared/utils/classNames.js';
 import { modelName, useSystemStatus } from '@features/setup/systemStatus.js';
 import './StatusBar.css';
 
-// "localhost:2060", from VITE_API_BASE_URL.
 const serverAddress = new URL(env.apiBaseUrl).host;
 
 export default function StatusBar({ hint }) {

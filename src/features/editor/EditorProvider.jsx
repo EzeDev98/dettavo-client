@@ -1,3 +1,4 @@
+// Holds the editor state and provides it with the timeline spans and the edit plan.
 import { useEffect, useMemo, useReducer } from 'react';
 import { editPlan } from '@core/edit/editPlan.js';
 import { timelineSpans } from '@core/edit/tokens.js';

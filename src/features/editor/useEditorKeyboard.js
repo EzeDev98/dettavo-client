@@ -1,3 +1,4 @@
+// Keyboard shortcuts of the editor.
 import { useEffect, useRef } from 'react';
 import { editedToTimeline, timelineToClip, timelineToEdited } from '@core/edit/timeMap.js';
 import { useEditor } from './editorContext.js';
@@ -14,8 +15,6 @@ function stepFrom(player, plan, timelineMs, stepMs) {
   return editedToTimeline(plan, timelineToEdited(plan, timelineMs) + stepMs)?.timelineMs ?? timelineMs + stepMs;
 }
 
-// The selected words as plain text: words joined by spaces, a blank line where a paragraph or a clip changes. Pauses
-// and cut words are left out, as the transcript shows them. cutIds: the tokens of every cut but a shortened pause.
 function selectionText(tokens, selection, cutIds) {
   let text = '';
   let paragraph = null;
@@ -76,8 +75,6 @@ export default function useEditorKeyboard(player) {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [dispatch, player]);
 
-  // The transcript has no browser text selection (it is Dettavo's own), so copying is done here. Text selected the
-  // browser's way elsewhere (an error message, a field) is left to the browser.
   useEffect(() => {
     const onCopy = (event) => {
       if (!selection || elsewhere(document.activeElement)) return;

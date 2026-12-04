@@ -1,3 +1,4 @@
+// Frame of the installed app: shows Service down or Setup when needed, otherwise the screen with the status bar.
 import { matchPath, Navigate, Outlet, useLocation } from 'react-router';
 import AppFrame from '@shared/components/layout/AppFrame.jsx';
 import LoadingScreen from '@shared/components/feedback/LoadingScreen.jsx';
@@ -8,7 +9,6 @@ import { useSystemStatus } from '@features/setup/systemStatus.js';
 import { ROUTES } from '@app/router/routes.js';
 
 function firstRunScreen(pathname, { data: status, isPending, isError }) {
-  // StartupGate has usually filled the status already; this shows only when it could not wait long enough.
   if (isPending) return <LoadingScreen page />;
   if (isError) return <ServiceDownScreen />;
   if (!status.ready && pathname !== ROUTES.setup) return <Navigate to={ROUTES.setup} replace />;
@@ -16,8 +16,6 @@ function firstRunScreen(pathname, { data: status, isPending, isError }) {
   return null;
 }
 
-// Every screen of the installed app sits inside this. The first-run screens fill the window on their own; Home and the
-// editor have the status bar under them.
 export default function AppShell() {
   const { pathname } = useLocation();
   const statusQuery = useSystemStatus();

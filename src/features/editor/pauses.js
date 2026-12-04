@@ -1,3 +1,4 @@
+// Defaults and saved choices of the silence controls.
 const STORAGE_KEY = 'dettavo.pauseBar';
 export const DEFAULT_PAUSE_THRESHOLD_MS = 1000;
 export const DEFAULT_PAUSE_KEEP_MS = 300;
@@ -20,6 +21,5 @@ export function savePauseChoices(choices) {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(choices));
   } catch {
-    // Not remembered; the choice still applies until the editor closes.
   }
 }

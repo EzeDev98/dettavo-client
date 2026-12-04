@@ -1,3 +1,4 @@
+// The dialog layer rendered over the app, used by Modal.
 import { useId, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';

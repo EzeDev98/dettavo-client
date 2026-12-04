@@ -1,3 +1,4 @@
+// Decorative arrow and laptop shown while the app installs.
 import { LAPTOP_EMOJI } from './installContent.js';
 import './install.css';
 

@@ -1,7 +1,7 @@
+// An icon, title and action shown when there is nothing to list.
 import './EmptyState.css';
 import { cx } from '@shared/utils/classNames.js';
 
-// icon: a lucide-react component (optional). action: a slot for a Button.
 export default function EmptyState({ icon: Icon, title, description, action, className }) {
   return (
     <div className={cx('ui-empty', className)}>

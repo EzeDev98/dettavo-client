@@ -1,3 +1,4 @@
+// The transcript as selectable words and pauses, virtualised by paragraph.
 import { Fragment, memo, useEffect, useMemo, useRef } from 'react';
 import { useParams } from 'react-router';
 import { useVirtualizer } from '@tanstack/react-virtual';
@@ -40,11 +41,11 @@ function tokenIndexAtPoint(pane, x, y) {
   let bestScore = Infinity;
   row.querySelectorAll('[data-i]').forEach((element) => {
     const rect = element.getBoundingClientRect();
-    if (!rect.width) return; // a hidden short pause
+    if (!rect.width) return;
     const onLine = py >= rect.top && py <= rect.bottom;
     const across = px < rect.left ? rect.left - px : px > rect.right ? px - rect.right : 0;
     const down = onLine ? 0 : Math.min(Math.abs(py - rect.top), Math.abs(py - rect.bottom));
-    const score = down * 10_000 + across; // the line comes first, then the distance along it
+    const score = down * 10_000 + across;
     if (score < bestScore) {
       bestScore = score;
       best = Number(element.dataset.i);
@@ -53,7 +54,6 @@ function tokenIndexAtPoint(pane, x, y) {
   return best;
 }
 
-// Pixels to scroll this frame: negative above the pane, positive below it, 0 in between.
 function edgeScroll(pane, y) {
   const box = pane.getBoundingClientRect();
   const speed = (depth) => Math.min(DRAG_SCROLL_MAX, Math.ceil((depth / DRAG_SCROLL_EDGE) * DRAG_SCROLL_MAX));
@@ -71,9 +71,7 @@ export default function TranscriptView({ statusByClip }) {
   const { playing } = usePlayer();
   const playingNow = useRef(playing);
 
-  // Cut tokens leave the transcript at once; they are listed under Cuts, where Restore brings them back.
   const rows = useMemo(() => transcriptRows(tokens, spans, cutIds), [tokens, spans, cutIds]);
-  // Pauses a silence or timeline cut shortens show what they keep, like a trimmed pause.
   const shortened = useMemo(() => shortenedPauses(tokens, plan.cuts), [tokens, plan.cuts]);
   const { projectId } = useParams();
   const media = useTimelineMedia(projectId, clips, state.timeline);
@@ -169,7 +167,6 @@ export default function TranscriptView({ statusByClip }) {
       return;
     }
     event.preventDefault();
-    // Shift-click or ⌘-click: the selection runs from its anchor to this token, in either direction.
     if ((event.shiftKey || event.metaKey) && selection) {
       dispatch({ type: 'select', anchor: selection.anchor, focus: index });
       return;
@@ -231,7 +228,6 @@ function Row({ row, tokens, selection, edits, names, statusByClip }) {
     case 'allCut':
       return <p className="transcript-view__note">All of this clip is cut. Restore it from Cuts.</p>;
     default: {
-      // Only the part of the selection inside this paragraph reaches it, so the others do not render again.
       const inside = selection && selection.last >= row.first && selection.first <= row.last;
       return (
         <Paragraph
@@ -308,7 +304,6 @@ const Paragraph = memo(function Paragraph({
   );
 });
 
-// Whether two Maps hold the same keys with the same values.
 function sameEntries(a, b) {
   if (a.size !== b.size) return false;
   for (const [key, value] of a) if (b.get(key) !== value) return false;

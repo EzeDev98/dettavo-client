@@ -1,6 +1,6 @@
+// The window frame: the current screen with an optional footer.
 import './AppFrame.css';
 
-// The whole window. children: the current screen. footer: a slot under it (the status bar).
 export default function AppFrame({ footer, children }) {
   return (
     <div className="ui-app-frame">

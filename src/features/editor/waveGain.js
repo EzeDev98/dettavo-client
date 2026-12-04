@@ -1,3 +1,4 @@
+// The saved choice of the Wave height control.
 const STORAGE_KEY = 'dettavo.waveGain';
 
 export const WAVE_GAINS = [1, 2, 3, 4, 6, 8];
@@ -15,6 +16,5 @@ export function saveWaveGain(gain) {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(gain));
   } catch {
-    // Not remembered; the choice still applies until the editor closes.
   }
 }

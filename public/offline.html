@@ -6,7 +6,6 @@
     <title>Dettavo</title>
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#1e1e1e" />
-    <!-- The build replaces the next line with the app's built stylesheet links, so this page uses the same tokens. -->
     <!--dettavo:styles-->
     <style>
       .offline {
@@ -82,7 +81,6 @@
       <button type="button" class="offline__retry" onclick="location.reload()">Try again</button>
     </main>
     <script>
-      // Reload as soon as the client answers again. '/' is not precached, so this always asks the network.
       setInterval(function () {
         fetch('/', { cache: 'no-store' }).then(function (response) { if (response.ok) location.reload(); }).catch(function () {});
       }, 3000);
